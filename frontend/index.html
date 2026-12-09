@@ -11,9 +11,49 @@
       href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Fredoka:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <style>
+      #boot-fallback {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: radial-gradient(circle at 18% 12%, #ddf3fa 0%, #fbfaf7 48%, #fff3e8 100%);
+        color: #1b2430;
+        font-family: 'IBM Plex Sans Thai', system-ui, sans-serif;
+      }
+      @keyframes bootPaw {
+        0%, 100% { opacity: 0.25; transform: translateY(2px) scale(0.9); }
+        50% { opacity: 1; transform: translateY(-3px) scale(1.08); }
+      }
+      .boot-paw {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 9999px;
+        background: #15bcd0;
+        animation: bootPaw 1.1s ease-in-out infinite;
+      }
+      .boot-paw:nth-child(2) { background: #ff6b3d; animation-delay: 0.18s; }
+      .boot-paw:nth-child(3) { background: #15bcd0; animation-delay: 0.36s; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <div id="root">
+      <div id="boot-fallback" role="status" aria-live="polite">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="boot-paw"></span>
+          <span class="boot-paw"></span>
+          <span class="boot-paw"></span>
+        </div>
+        <div style="font-size:15px;font-weight:600;letter-spacing:0.01em;">
+          PawStay กำลังเปิดประตูต้อนรับน้อง...
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

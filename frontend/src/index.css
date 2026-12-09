@@ -20,8 +20,8 @@
 
 :root {
   --glass-bg: rgba(255, 255, 255, 0.78);
-  --glass-bg-strong: rgba(255, 255, 255, 0.88);
-  --glass-border: rgba(255, 255, 255, 0.92);
+  --glass-bg-strong: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(255, 255, 255, 0.94);
   --glass-shadow:
     0 20px 48px -16px rgba(14, 116, 144, 0.14),
     inset 0 1px 1px rgba(255, 255, 255, 0.95);
@@ -65,11 +65,31 @@ h4 {
   box-shadow: var(--glass-shadow);
 }
 
-/* Kinetic Hero Depth Animations (no mouse-follow jitter) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Crisp Entrance & Hero Animations (No heavy blur artifacts) */
+@keyframes soft-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @keyframes hero-word-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 26px, 0) scale(0.96);
+    transform: translate3d(0, 18px, 0) scale(0.97);
   }
   to {
     opacity: 1;
@@ -80,7 +100,7 @@ h4 {
 @keyframes hero-pet-rise {
   from {
     opacity: 0;
-    transform: translate3d(0, 34px, 0) scale(0.97);
+    transform: translate3d(0, 24px, 0) scale(0.98);
   }
   to {
     opacity: 1;
@@ -94,7 +114,7 @@ h4 {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(0, -4px, 0) scale(1.012);
+    transform: translate3d(0, -4px, 0) scale(1.01);
   }
 }
 
@@ -107,30 +127,290 @@ h4 {
   }
 }
 
-.animate-hero-word {
-  animation: hero-word-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes heart-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(-2deg);
+  }
 }
 
-.animate-hero-pet {
-  animation:
-    hero-pet-rise 680ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both,
-    hero-pet-breathe 5.5s ease-in-out 800ms infinite;
+@keyframes heart-float-depth {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(8deg) scale(1);
+  }
+  50% {
+    transform: translate3d(2px, -8px, 0) rotate(11deg) scale(1.02);
+  }
 }
 
-.animate-ribbon-track {
-  display: flex;
-  width: max-content;
-  animation: ribbon-marquee 26s linear infinite;
+/* PawStay Cute Pet Loader Animations */
+@keyframes pet-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes pet-tail-wag {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes cat-tail-swish {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes pet-ear-twitch {
+  0%,
+  82%,
+  100% {
+    transform: rotate(0deg);
+  }
+  88% {
+    transform: rotate(-9deg);
+  }
+  94% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes pet-eye-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes pet-shadow-breathe {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.22;
+  }
+  50% {
+    transform: scaleX(0.86);
+    opacity: 0.13;
+  }
+}
+
+@keyframes paw-step-pulse {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: translate3d(0, 2px, 0) scale(0.86);
+  }
+  45% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.08);
+  }
+}
+
+@keyframes loader-heart-pop {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.95);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-pet-bob {
+    animation: pet-bob 1.5s ease-in-out infinite;
+  }
+
+  .animate-pet-bob-delayed {
+    animation: pet-bob 1.5s ease-in-out 260ms infinite;
+  }
+
+  .animate-dog-tail {
+    transform-box: fill-box;
+    transform-origin: 15% 85%;
+    animation: pet-tail-wag 0.52s ease-in-out infinite;
+  }
+
+  .animate-cat-tail {
+    transform-box: fill-box;
+    transform-origin: 15% 90%;
+    animation: cat-tail-swish 1.8s ease-in-out infinite;
+  }
+
+  .animate-pet-ear {
+    transform-box: fill-box;
+    transform-origin: 50% 90%;
+    animation: pet-ear-twitch 3.4s ease-in-out infinite;
+  }
+
+  .animate-pet-blink {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: pet-eye-blink 3.8s ease-in-out infinite;
+  }
+
+  .animate-pet-shadow {
+    transform-origin: center;
+    animation: pet-shadow-breathe 1.5s ease-in-out infinite;
+  }
+
+  .animate-paw-step {
+    animation: paw-step-pulse 1.28s ease-in-out infinite;
+  }
+
+  .animate-loader-heart {
+    animation: loader-heart-pop 1.9s ease-in-out infinite;
+  }
+
+  .animate-blur-in {
+    animation: soft-fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--blur-delay, 0ms) both;
+  }
+
+  .animate-hero-word {
+    animation: hero-word-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-hero-pet {
+    animation:
+      hero-pet-rise 560ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both,
+      hero-pet-breathe 5.5s ease-in-out 700ms infinite;
+  }
+
+  .animate-ribbon-track {
+    display: flex;
+    width: max-content;
+    animation: ribbon-marquee 26s linear infinite;
+  }
+
+  .animate-heart-back {
+    animation: heart-float-slow 5.2s ease-in-out infinite;
+  }
+
+  .animate-heart-front {
+    animation: heart-float-depth 6.4s ease-in-out 400ms infinite;
+  }
+
+  /* Crisp subtle settle-in reveal (never hides or blurs content on fast scroll) */
+  .scroll-reveal-fallback {
+    opacity: 0.96;
+    transform: translate3d(0, 10px, 0);
+    transition:
+      opacity 300ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  }
+
+  .scroll-reveal-fallback[data-revealed='true'] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Native CSS Scroll-Driven Top Reading Progress Bar */
+  @supports (animation-timeline: scroll()) {
+    @keyframes page-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      transform-origin: 0 50%;
+      animation: page-scroll-progress auto linear;
+      animation-timeline: scroll(root);
+    }
+  }
 }
 
 .ribbon-container:hover .animate-ribbon-track {
   animation-play-state: paused;
 }
 
+/* Smooth Native <details> FAQ Accordion Animation */
+.faq-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faq-details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-details::details-content {
+    transition:
+      block-size 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      content-visibility 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      display 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Shared Element View Transitions for Room Card -> Room Detail Page */
+::view-transition-old(room-hero),
+::view-transition-new(room-hero) {
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1.5rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-hero-word,
-  .animate-hero-pet,
   .animate-ribbon-track {
+    display: flex;
+    width: max-content;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+/* Print-Ready Styling for Receipts & Admin Reports */
+@media print {
+  header,
+  footer,
+  .no-print,
+  .scroll-progress-bar {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  dialog {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
   }
 }
