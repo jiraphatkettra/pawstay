@@ -55,9 +55,9 @@ export default function ReceiptModal({ booking, onRecordPayment, onClose }: Rece
         if (e.target === dialogRef.current) onClose()
       }}
       aria-labelledby="receipt-modal-title"
-      className="m-auto w-[calc(100%-1.5rem)] max-w-xl overflow-hidden rounded-3xl border border-sand bg-white p-0 text-ink shadow-2xl backdrop:bg-slate-900/45 backdrop:backdrop-blur-xs"
+      className="m-auto mb-0 w-full max-w-xl overflow-hidden rounded-t-3xl border border-sand bg-white p-0 text-ink shadow-2xl sm:mb-auto sm:w-[calc(100%-1.5rem)] sm:rounded-3xl backdrop:bg-slate-900/45 backdrop:backdrop-blur-xs"
     >
-      <div className="print-receipt-area max-h-[90vh] overflow-y-auto p-6 sm:p-7">
+      <div className="safe-bottom-bar print-receipt-area max-h-[92dvh] overflow-y-auto p-5 sm:max-h-[90vh] sm:p-7">
         <div className="no-print flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
           <div className="flex items-center gap-2">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky text-aqua-deep">
@@ -85,7 +85,7 @@ export default function ReceiptModal({ booking, onRecordPayment, onClose }: Rece
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-dashed border-sand pb-4">
             <div>
               <p className="font-display-chunky text-lg font-bold text-ink">PawStay Pet Hotel</p>
-              <p className="text-xs text-muted">เขตวัฒนา กรุงเทพมหานคร • โทร. 02-000-0000</p>
+              <p className="text-xs text-muted">ซอยเอกมัย 12 เขตวัฒนา กรุงเทพฯ • โทร. 02-118-4920</p>
               <p className="text-xs text-muted">LINE ของร้าน: @pawstay</p>
             </div>
             <div className="text-left sm:text-right">

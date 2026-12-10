@@ -19,6 +19,8 @@ import {
 import type { BookingRecord, PetProfile, RoomType } from '../types/petshop'
 import { uploadImageToR2 } from '../lib/api'
 import PetLoadingScreen from './PetLoadingScreen'
+import AnimatedNumber from './AnimatedNumber'
+import BookingStamp from './BookingStamp'
 import { addDays, calcNights, formatThaiDate, getTodayString } from '../utils/dates'
 
 const THAI_PHONE_REGEX = /^0[0-9]{8,9}$/
@@ -291,9 +293,9 @@ export default function BookingModal({
         if (e.target === dialogRef.current) onClose()
       }}
       aria-labelledby="booking-modal-title"
-      className="m-auto w-[calc(100%-1.5rem)] max-w-2xl overflow-hidden rounded-3xl border border-white/90 bg-white/95 p-0 text-ink shadow-2xl backdrop-blur-2xl backdrop:bg-slate-900/45 backdrop:backdrop-blur-xs"
+      className="m-auto mb-0 w-full max-w-2xl overflow-hidden rounded-t-3xl border border-white/90 bg-white/95 p-0 text-ink shadow-2xl backdrop-blur-2xl sm:mb-auto sm:w-[calc(100%-1.5rem)] sm:rounded-3xl backdrop:bg-slate-900/45 backdrop:backdrop-blur-xs"
     >
-      <div className="relative flex max-h-[90vh] flex-col">
+      <div className="relative flex max-h-[92dvh] flex-col sm:max-h-[90vh]">
         {isSubmitting && (
           <div className="absolute inset-0 z-30 flex items-center justify-center bg-cream/90 backdrop-blur-md">
             <PetLoadingScreen
@@ -345,10 +347,8 @@ export default function BookingModal({
             <div ref={formBodyRef} className="flex-1 space-y-4 overflow-y-auto px-5 py-4 sm:px-7 sm:py-5">
               {/* Saved Pet Quick Picker */}
               {matchingSavedPets.length > 0 && (
-                <div className="rounded-2xl border border-aqua/30 bg-sky/50 p-3.5">
-                  <p className="text-xs font-semibold text-aqua-deep">
-                    เลือกจากโปรไฟล์สัตว์เลี้ยงที่บันทึกไว้ (กรอกข้อมูลให้อัตโนมัติ)
-                  </p>
+                <div className="rounded-2xl border border-aqua/30 bg-sky/50 p-3">
+                  <p className="text-xs font-semibold text-aqua-deep">เลือกจากสัตว์เลี้ยงที่บันทึกไว้</p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {matchingSavedPets.map((pet) => {
                       const active = selectedPetId === pet.id
@@ -357,7 +357,7 @@ export default function BookingModal({
                           key={pet.id}
                           type="button"
                           onClick={() => handleApplySavedPet(pet)}
-                          className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
+                          className={`min-h-[38px] rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
                             active
                               ? 'border-aqua bg-aqua text-white shadow-xs'
                               : 'border-white bg-white text-ink hover:border-aqua'
@@ -371,11 +371,11 @@ export default function BookingModal({
                 </div>
               )}
 
-              <div className="grid gap-3 rounded-2xl border border-sand bg-cream p-3.5 sm:grid-cols-2">
-                <label htmlFor="modal-checkin" className="block text-xs font-semibold text-muted">
-                  <span className="flex items-center justify-between gap-2">
-                    <span>วันเช็กอิน *</span>
-                    <span className="font-normal text-aqua-deep">{formatThaiDate(checkIn)}</span>
+              <div className="grid grid-cols-2 gap-2.5 rounded-2xl border border-sand bg-cream p-3 sm:gap-3 sm:p-3.5">
+                <label htmlFor="modal-checkin" className="block min-w-0 text-xs font-semibold text-muted">
+                  <span className="flex items-center justify-between gap-1">
+                    <span>เช็กอิน *</span>
+                    <span className="hidden font-normal text-aqua-deep sm:inline">{formatThaiDate(checkIn)}</span>
                   </span>
                   <input
                     id="modal-checkin"
@@ -384,14 +384,14 @@ export default function BookingModal({
                     min={todayStr}
                     value={checkIn}
                     onChange={(e) => handleModalCheckIn(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-ink outline-none focus:border-aqua"
+                    className="mt-1 w-full min-w-0 rounded-xl border border-slate-200 bg-white px-2.5 py-2.5 text-sm font-medium text-ink outline-none focus:border-aqua sm:px-3 sm:py-2"
                   />
                 </label>
 
-                <label htmlFor="modal-checkout" className="block text-xs font-semibold text-muted">
-                  <span className="flex items-center justify-between gap-2">
-                    <span>วันเช็กเอาท์ *</span>
-                    <span className="font-normal text-coral">{formatThaiDate(checkOut)}</span>
+                <label htmlFor="modal-checkout" className="block min-w-0 text-xs font-semibold text-muted">
+                  <span className="flex items-center justify-between gap-1">
+                    <span>เช็กเอาท์ *</span>
+                    <span className="hidden font-normal text-coral sm:inline">{formatThaiDate(checkOut)}</span>
                   </span>
                   <input
                     id="modal-checkout"
@@ -400,7 +400,7 @@ export default function BookingModal({
                     min={addDays(checkIn, 1)}
                     value={checkOut}
                     onChange={(e) => handleModalCheckOut(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-ink outline-none focus:border-aqua"
+                    className="mt-1 w-full min-w-0 rounded-xl border border-slate-200 bg-white px-2.5 py-2.5 text-sm font-medium text-ink outline-none focus:border-aqua sm:px-3 sm:py-2"
                   />
                 </label>
 
@@ -542,9 +542,6 @@ export default function BookingModal({
                         </option>
                       ))}
                     </select>
-                    <span className="mt-1 block text-[11px] font-normal text-muted">
-                      คิดค่าห้องเหมาต่อห้อง ไม่บวกเพิ่มตามจำนวนน้อง
-                    </span>
                   </label>
                 )}
               </div>
@@ -716,47 +713,59 @@ export default function BookingModal({
             </div>
 
             {/* Sticky Modal Footer */}
-            <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-sand bg-cream px-5 py-3.5 sm:px-7 sm:py-4">
-              <div>
-                <p className="text-[11px] text-muted sm:text-xs">
-                  ยอดชำระที่ร้านในวันรับฝาก (ค่าห้องคิดเหมาต่อห้อง)
-                </p>
-                <p className="mt-0.5 text-xl font-bold tabular-nums text-coral sm:text-2xl">
-                  ฿{totalPrice.toLocaleString()}
-                  <span className="ml-1.5 text-xs font-normal text-muted">
-                    (ค่าห้อง ฿{roomSubtotal.toLocaleString()}
-                    {addonsSubtotal > 0 ? ` + บริการเสริม ฿${addonsSubtotal.toLocaleString()}` : ''})
+            <div className="safe-bottom-bar flex shrink-0 items-center justify-between gap-3 border-t border-sand bg-cream px-5 pt-3.5 sm:px-7 sm:py-4">
+              <div className="min-w-0">
+                <p className="text-[11px] text-muted sm:text-xs">ชำระที่ร้านวันรับฝาก</p>
+                <p className="mt-0.5 text-xl font-bold text-coral sm:text-2xl">
+                  <AnimatedNumber value={totalPrice} prefix="฿" />
+                  <span className="ml-1.5 hidden text-xs font-normal text-muted sm:inline">
+                    (ค่าห้อง <AnimatedNumber value={roomSubtotal} prefix="฿" />
+                    {addonsSubtotal > 0 ? (
+                      <>
+                        {' '}
+                        + เสริม <AnimatedNumber value={addonsSubtotal} prefix="฿" />
+                      </>
+                    ) : (
+                      ''
+                    )}
+                    )
                   </span>
                 </p>
               </div>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center gap-2 rounded-2xl bg-coral px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-coral/25 transition hover:bg-coral-hover disabled:opacity-60 sm:px-6 sm:py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-2xl bg-coral px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-coral/25 transition hover:bg-coral-hover disabled:opacity-60 sm:px-6 sm:py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
               >
                 <ShieldCheck className="h-4 w-4" />
-                {isSubmitting ? 'กำลังบันทึกคำขอจอง...' : 'ส่งคำขอจองห้องพัก'}
+                {isSubmitting ? 'กำลังบันทึก...' : 'ส่งคำขอจอง'}
               </button>
             </div>
           </form>
         ) : (
           <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
             <div className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-emerald-900">
-              <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-line" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-line" />
               <div className="text-sm">
-                <p className="font-bold">ส่งคำขอจองให้พี่เลี้ยงเรียบร้อยแล้ว</p>
-                <p className="mt-0.5 text-emerald-800">
-                  ทางร้านจะตรวจสอบความพร้อมของห้องพักและส่งข้อความยืนยันกลับทาง LINE ภายใน 30 นาทีในเวลาทำการ
+                <p className="font-bold">ส่งคำขอจองเรียบร้อยแล้ว</p>
+                <p className="mt-0.5 text-xs text-emerald-800 sm:text-sm">
+                  พี่เลี้ยงจะยืนยันคิวกลับทาง LINE ภายใน 30 นาทีในเวลาทำการ
                 </p>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+            <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
               <div className="flex items-center gap-2 text-xs font-semibold text-[#059640]">
                 <BellRing className="h-4 w-4" />
                 สรุปใบจองที่จะแจ้งเตือนเข้า LINE ของคุณ
               </div>
-              <div className="mt-3 space-y-1.5 border-t border-slate-100 pt-3 text-sm text-ink">
+
+              {/* Tactile Hotel Check-in Paw Stamp */}
+              <div className="absolute top-2.5 right-2.5 origin-top-right scale-75 sm:top-3 sm:right-3 sm:scale-100">
+                <BookingStamp code={createdBookingCode} />
+              </div>
+
+              <div className="mt-3 space-y-1.5 border-t border-slate-100 pt-3 pr-20 text-sm text-ink sm:pr-24">
                 {createdBookingCode && (
                   <p className="text-xs font-bold text-aqua-deep">รหัสคำขอจอง: {createdBookingCode}</p>
                 )}

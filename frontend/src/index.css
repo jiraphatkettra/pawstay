@@ -34,6 +34,9 @@ body {
   color: var(--color-ink);
   font-family: var(--font-body);
   scroll-behavior: smooth;
+  scroll-padding-top: 5.25rem;
+  scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  -webkit-tap-highlight-color: transparent;
 }
 
 h1,
@@ -42,6 +45,29 @@ h3,
 h4 {
   font-family: var(--font-heading);
   font-style: normal;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+.safe-bottom-bar {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+@media (max-width: 639px) {
+  input[type="text"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="date"],
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 .font-display-chunky {
@@ -239,7 +265,524 @@ h4 {
   }
 }
 
+/* Grooming Cat FAQ Mascot Animations (licking paw & fur) */
+@keyframes groom-paw-lick {
+  0%,
+  10% {
+    transform: translate3d(0, 14px, 0) rotate(18deg);
+  }
+  18% {
+    transform: translate3d(-4px, -2px, 0) rotate(-6deg);
+  }
+  25% {
+    transform: translate3d(-2px, 2px, 0) rotate(2deg);
+  }
+  33% {
+    transform: translate3d(-5px, -3px, 0) rotate(-8deg);
+  }
+  42% {
+    transform: translate3d(-2px, 3px, 0) rotate(4deg);
+  }
+  51% {
+    transform: translate3d(-5px, -2px, 0) rotate(-7deg);
+  }
+  60% {
+    transform: translate3d(-2px, 1px, 0) rotate(2deg);
+  }
+  72%,
+  100% {
+    transform: translate3d(0, 14px, 0) rotate(18deg);
+  }
+}
+
+@keyframes groom-head-tilt {
+  0%,
+  11% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  20%,
+  34% {
+    transform: translate3d(2px, 4px, 0) rotate(7deg);
+  }
+  42% {
+    transform: translate3d(1px, 2px, 0) rotate(4deg);
+  }
+  52%,
+  61% {
+    transform: translate3d(2px, 4px, 0) rotate(8deg);
+  }
+  73%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes groom-tongue-lick {
+  0%,
+  16%,
+  29%,
+  46%,
+  61%,
+  100% {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+  21%,
+  26%,
+  51%,
+  57% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes groom-eyes-open-cycle {
+  0%,
+  12%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+  16%,
+  65% {
+    opacity: 0;
+  }
+}
+
+@keyframes groom-eyes-closed-cycle {
+  0%,
+  12%,
+  70%,
+  100% {
+    opacity: 0;
+  }
+  16%,
+  65% {
+    opacity: 1;
+  }
+}
+
+@keyframes groom-ticks-pop {
+  0%,
+  17%,
+  31%,
+  47%,
+  62%,
+  100% {
+    opacity: 0;
+    transform: translate3d(-2px, 2px, 0) scale(0.8);
+  }
+  22%,
+  27%,
+  52%,
+  58% {
+    opacity: 0.9;
+    transform: translate3d(1px, -1px, 0) scale(1);
+  }
+}
+
+@keyframes line-tab-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Motion.dev spring toggle (visualDuration: 0.2s, bounce: 0.2) */
+.motion-toggle-track {
+  transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.motion-toggle-thumb {
+  transition: transform 300ms cubic-bezier(0.34, 1.24, 0.64, 1);
+  transition: transform 360ms linear(
+    0,
+    0.011 1.5%,
+    0.044 3.1%,
+    0.165 6.4%,
+    0.678 16.5%,
+    0.892 22.8%,
+    0.996 28.9%,
+    1.033 34.4%,
+    1.036 39.2%,
+    1.015 51.6%,
+    1.001 66.8%,
+    0.999 81%,
+    1
+  );
+  will-change: transform;
+}
+
+/* Interactive Room Hotspot Ping */
+@keyframes hotspot-ping {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes hotspot-dot-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Tactile Check-in Paw Stamp Animation (plays once on booking success) */
+@keyframes paw-stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(2.05) rotate(-24deg);
+  }
+  58% {
+    opacity: 0.95;
+    transform: scale(0.93) rotate(-9deg);
+  }
+  78% {
+    opacity: 0.92;
+    transform: scale(1.03) rotate(-12deg);
+  }
+  100% {
+    opacity: 0.9;
+    transform: scale(1) rotate(-11deg);
+  }
+}
+
+/* iPhone Duo Unfold-Inspired Sweep (between room angles):
+ * Fixed-in-space reveal + wide feathered directional dissolve + traveling progressive Gaussian blur wave
+ * Smooth S-curve fluid easing (cubic-bezier(0.42, 0, 0.22, 1)) at a relaxed 1300ms cadence
+ */
+@keyframes duo-enter-ltr {
+  0% {
+    transform: translate3d(-1.6%, 0, 0) scale(1.03);
+    filter: blur(4px);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes duo-enter-rtl {
+  0% {
+    transform: translate3d(1.6%, 0, 0) scale(1.03);
+    filter: blur(4px);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes duo-wipe-ltr {
+  0% {
+    -webkit-mask-position: 100% 0%;
+    mask-position: 100% 0%;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px) brightness(1);
+  }
+  100% {
+    -webkit-mask-position: 0% 0%;
+    mask-position: 0% 0%;
+    transform: translate3d(1.6%, 0, 0) scale(1.022);
+    filter: blur(8px) brightness(0.97);
+  }
+}
+
+@keyframes duo-wipe-rtl {
+  0% {
+    -webkit-mask-position: 0% 0%;
+    mask-position: 0% 0%;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px) brightness(1);
+  }
+  100% {
+    -webkit-mask-position: 100% 0%;
+    mask-position: 100% 0%;
+    transform: translate3d(-1.6%, 0, 0) scale(1.022);
+    filter: blur(8px) brightness(0.97);
+  }
+}
+
+@keyframes duo-blur-wave-ltr {
+  0% {
+    opacity: 0;
+    transform: translate3d(-70%, 0, 0);
+  }
+  16% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(185%, 0, 0);
+  }
+}
+
+@keyframes duo-blur-wave-rtl {
+  0% {
+    opacity: 0;
+    transform: translate3d(185%, 0, 0);
+  }
+  16% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-70%, 0, 0);
+  }
+}
+
+/* Smooth Optical Blur-Zoom Transition (Overview <-> Hotspot Angle) */
+@keyframes blur-zoom-out-to-spot {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+  32% {
+    opacity: 0.92;
+    filter: blur(7px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42);
+    filter: blur(18px);
+  }
+}
+
+@keyframes blur-zoom-in-angle {
+  0% {
+    transform: scale(0.91);
+    filter: blur(14px);
+  }
+  100% {
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes blur-zoom-out-angle {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+  32% {
+    opacity: 0.92;
+    filter: blur(7px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.88);
+    filter: blur(16px);
+  }
+}
+
+@keyframes blur-zoom-in-overview {
+  0% {
+    transform: scale(1.34);
+    filter: blur(14px);
+  }
+  100% {
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+.duo-mask-ltr {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 33%,
+    rgba(0, 0, 0, 0.45) 48%,
+    black 63%,
+    black 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 33%,
+    rgba(0, 0, 0, 0.45) 48%,
+    black 63%,
+    black 100%
+  );
+  -webkit-mask-size: 340% 100%;
+  mask-size: 340% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.duo-mask-rtl {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    black 0%,
+    black 37%,
+    rgba(0, 0, 0, 0.45) 52%,
+    transparent 67%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    black 0%,
+    black 37%,
+    rgba(0, 0, 0, 0.45) 52%,
+    transparent 67%,
+    transparent 100%
+  );
+  -webkit-mask-size: 340% 100%;
+  mask-size: 340% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.duo-blur-curtain {
+  backdrop-filter: blur(18px) saturate(112%);
+  -webkit-backdrop-filter: blur(18px) saturate(112%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 34%,
+    black 66%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 34%,
+    black 66%,
+    transparent 100%
+  );
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .animate-hotspot-ping {
+    animation: hotspot-ping 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .animate-hotspot-dot-in {
+    animation: hotspot-dot-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-paw-stamp {
+    animation: paw-stamp-in 440ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+  }
+
+  .animate-duo-enter-ltr {
+    animation: duo-enter-ltr 1300ms cubic-bezier(0.42, 0, 0.22, 1) both;
+    will-change: transform, filter;
+  }
+
+  .animate-duo-enter-rtl {
+    animation: duo-enter-rtl 1300ms cubic-bezier(0.42, 0, 0.22, 1) both;
+    will-change: transform, filter;
+  }
+
+  .animate-duo-wipe-ltr {
+    animation: duo-wipe-ltr 1300ms cubic-bezier(0.42, 0, 0.22, 1) both;
+    will-change: transform, filter, mask-position, -webkit-mask-position;
+  }
+
+  .animate-duo-wipe-rtl {
+    animation: duo-wipe-rtl 1300ms cubic-bezier(0.42, 0, 0.22, 1) both;
+    will-change: transform, filter, mask-position, -webkit-mask-position;
+  }
+
+  .animate-duo-wave-ltr {
+    animation: duo-blur-wave-ltr 1300ms cubic-bezier(0.42, 0, 0.22, 1) both;
+    will-change: transform, opacity;
+  }
+
+  .animate-duo-wave-rtl {
+    animation: duo-blur-wave-rtl 1300ms cubic-bezier(0.42, 0, 0.22, 1) both;
+    will-change: transform, opacity;
+  }
+
+  .animate-blur-zoom-out-to-spot {
+    animation: blur-zoom-out-to-spot 1150ms cubic-bezier(0.42, 0, 0.22, 1) both;
+    will-change: transform, filter, opacity;
+  }
+
+  .animate-blur-zoom-in-angle {
+    animation: blur-zoom-in-angle 1150ms cubic-bezier(0.42, 0, 0.22, 1) both;
+    will-change: transform, filter;
+  }
+
+  .animate-blur-zoom-out-angle {
+    animation: blur-zoom-out-angle 1150ms cubic-bezier(0.42, 0, 0.22, 1) both;
+    will-change: transform, filter, opacity;
+  }
+
+  .animate-blur-zoom-in-overview {
+    animation: blur-zoom-in-overview 1150ms cubic-bezier(0.42, 0, 0.22, 1) both;
+    will-change: transform, filter;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-paw-stamp {
+    transform: rotate(-11deg);
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-groom-paw {
+    transform-box: fill-box;
+    transform-origin: 85% 90%;
+    animation: groom-paw-lick 4.8s ease-in-out infinite;
+  }
+
+  .animate-groom-head {
+    transform-box: fill-box;
+    transform-origin: 50% 85%;
+    animation: groom-head-tilt 4.8s ease-in-out infinite;
+  }
+
+  .animate-groom-tongue {
+    transform-box: fill-box;
+    transform-origin: 50% 10%;
+    animation: groom-tongue-lick 4.8s ease-in-out infinite;
+  }
+
+  .animate-groom-eyes-open {
+    animation: groom-eyes-open-cycle 4.8s ease-in-out infinite;
+  }
+
+  .animate-groom-eyes-closed {
+    animation: groom-eyes-closed-cycle 4.8s ease-in-out infinite;
+  }
+
+  .animate-groom-ticks {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: groom-ticks-pop 4.8s ease-in-out infinite;
+  }
   .animate-pet-bob {
     animation: pet-bob 1.5s ease-in-out infinite;
   }
@@ -383,6 +926,12 @@ h4 {
   .animate-ribbon-track {
     display: flex;
     width: max-content;
+  }
+
+  .animate-groom-eyes-closed,
+  .animate-groom-tongue,
+  .animate-groom-ticks {
+    opacity: 0 !important;
   }
 
   ::view-transition-group(*),

@@ -101,10 +101,9 @@ export default function AdminPortalPage() {
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-sky text-aqua-deep">
             <Lock className="h-7 w-7" />
           </div>
-          <h1 className="mt-4 text-2xl font-bold text-ink">พื้นที่สำหรับผู้ดูแลร้าน (Admin)</h1>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
-            กรุณาเข้าสู่ระบบด้วยสิทธิ์ผู้ดูแลร้านเพื่อจัดการคิวจอง บันทึกการรับฝาก–ส่งคืน
-            อัปเดตรายงานประจำวัน ออกใบเสร็จ และดูรายงานรายได้
+          <h1 className="mt-4 text-2xl font-bold text-ink">ผู้ดูแลร้าน (Admin)</h1>
+          <p className="mt-2 text-sm text-muted">
+            จัดการคิวจอง เช็กอิน–เช็กเอาท์ และออกใบเสร็จ
           </p>
           <div className="mt-6 flex flex-col gap-2.5">
             <button
@@ -242,49 +241,49 @@ export default function AdminPortalPage() {
   return (
     <main className="mx-auto max-w-6xl px-4 pt-6 pb-20 sm:pt-8">
       {/* Top Admin Header */}
-      <div className="no-print flex flex-wrap items-center justify-between gap-4 border-b border-sand pb-5">
+      <div className="no-print flex flex-wrap items-center justify-between gap-3 border-b border-sand pb-4 sm:pb-5">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-white">
               <ShieldCheck className="h-3.5 w-3.5 text-aqua" />
-              ระบบจัดการหลังบ้านผู้ดูแลร้าน
+              Admin
             </span>
-            <span className="rounded-full bg-cream px-2.5 py-0.5 text-[11px] font-medium text-muted border border-sand">
-              {isLiveBackend ? 'เชื่อมต่อ Supabase จริงแล้ว' : 'โหมดข้อมูลในเครื่อง (พร้อมต่อ Supabase)'}
+            <span className="rounded-full border border-sand bg-cream px-2.5 py-0.5 text-[11px] font-medium text-muted">
+              {isLiveBackend ? 'Supabase' : 'Local'}
             </span>
           </div>
-          <h1 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">PawStay Admin Portal</h1>
+          <h1 className="mt-1.5 text-xl font-bold text-ink sm:text-3xl">PawStay Admin</h1>
         </div>
 
         <div className="flex items-center gap-2">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-sand bg-white px-3.5 py-2 text-xs font-semibold text-ink hover:border-aqua hover:text-aqua-deep"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-sand bg-white px-3.5 py-2 text-xs font-semibold text-ink hover:border-aqua hover:text-aqua-deep"
           >
             <ArrowLeft className="h-4 w-4" />
-            ดูหน้าเว็บลูกค้า
+            หน้าลูกค้า
           </Link>
           <button
             type="button"
             onClick={() => setUserRole('customer')}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-semibold text-muted hover:bg-red-50 hover:text-red-600"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-semibold text-muted hover:bg-red-50 hover:text-red-600"
           >
             <LogOut className="h-3.5 w-3.5" />
-            ออกจากโหมดผู้ดูแล
+            ออก
           </button>
         </div>
       </div>
 
       {/* Admin Navigation Tabs */}
-      <div className="no-print no-scrollbar mt-5 flex items-center gap-1.5 overflow-x-auto pb-1">
+      <div className="no-print no-scrollbar mt-4 flex items-center gap-1.5 overflow-x-auto pb-1 sm:mt-5">
         {(
           [
             { id: 'overview', label: 'ภาพรวม', icon: BarChart3 },
-            { id: 'bookings', label: `จัดการการจอง (${bookings.length})`, icon: ClipboardList },
-            { id: 'care-logs', label: `ดูแลประจำวัน (${careLogs.length})`, icon: Camera },
-            { id: 'rooms', label: `ห้องพัก & ราคา (${roomTypes.length})`, icon: BedDouble },
-            { id: 'payments', label: 'ชำระเงิน & ใบเสร็จ', icon: Receipt },
-            { id: 'reports', label: 'รายงานสรุป', icon: Printer },
+            { id: 'bookings', label: `การจอง (${bookings.length})`, icon: ClipboardList },
+            { id: 'care-logs', label: `ดูแล (${careLogs.length})`, icon: Camera },
+            { id: 'rooms', label: `ห้องพัก (${roomTypes.length})`, icon: BedDouble },
+            { id: 'payments', label: 'ชำระเงิน', icon: Receipt },
+            { id: 'reports', label: 'รายงาน', icon: Printer },
           ] as const
         ).map((tab) => {
           const Icon = tab.icon
@@ -415,19 +414,19 @@ export default function AdminPortalPage() {
       {/* TAB 2: BOOKINGS & CHECK-IN / CHECK-OUT */}
       {activeTab === 'bookings' && (
         <section className="mt-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="relative min-w-[240px] flex-1 max-w-md">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+            <div className="relative w-full min-w-0 sm:max-w-md sm:flex-1">
               <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="ค้นหารหัสจอง ชื่อเจ้าของ ชื่อน้อง หรือห้องพัก..."
+                placeholder="ค้นหารหัสจอง ชื่อเจ้าของ หรือชื่อน้อง..."
                 className="w-full rounded-2xl border border-sand bg-white py-2.5 pr-4 pl-10 text-sm outline-none focus:border-aqua"
               />
             </div>
 
-            <div className="flex flex-wrap gap-1.5">
+            <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap">
               {(
                 [
                   { id: 'all', label: 'ทั้งหมด' },
@@ -442,7 +441,7 @@ export default function AdminPortalPage() {
                   key={s.id}
                   type="button"
                   onClick={() => setStatusFilter(s.id)}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                  className={`min-h-[38px] shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition ${
                     statusFilter === s.id
                       ? 'bg-ink text-white'
                       : 'border border-sand bg-white text-muted hover:text-ink'
@@ -581,10 +580,7 @@ export default function AdminPortalPage() {
       {activeTab === 'care-logs' && (
         <section className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="rounded-3xl border border-sand bg-white p-6 lg:col-span-5">
-            <h2 className="text-lg font-bold text-ink">บันทึกการดูแลประจำวัน &amp; ส่งเข้า LINE</h2>
-            <p className="mt-1 text-xs text-muted">
-              บันทึกมื้ออาหาร การป้อนยา กิจกรรม และแนบรูปถ่ายให้น้องที่กำลังเข้าพัก
-            </p>
+            <h2 className="text-lg font-bold text-ink">บันทึกดูแลประจำวัน &amp; ส่ง LINE</h2>
 
             {careSentNotice && (
               <p className="mt-3 rounded-xl bg-emerald-50 px-3.5 py-2.5 text-xs font-semibold text-emerald-800">
@@ -742,19 +738,14 @@ export default function AdminPortalPage() {
       {activeTab === 'rooms' && (
         <section className="mt-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 className="text-lg font-bold text-ink">จัดการประเภทห้องพักและอัตราค่าบริการ</h2>
-              <p className="text-xs text-muted">
-                ใช้การปิดใช้งานแทนการลบถาวร เพื่อรักษาประวัติการจองและใบเสร็จย้อนหลังไม่ให้เสียหาย
-              </p>
-            </div>
+            <h2 className="text-lg font-bold text-ink">จัดการห้องพักและราคา</h2>
             <button
               type="button"
               onClick={() => setShowAddRoom((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-2xl bg-coral px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-coral-hover"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-2xl bg-coral px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-coral-hover"
             >
               <Plus className="h-4 w-4" />
-              เพิ่มประเภทห้องใหม่
+              เพิ่มห้องใหม่
             </button>
           </div>
 
@@ -939,9 +930,55 @@ export default function AdminPortalPage() {
 
       {/* TAB 5: PAYMENTS & RECEIPTS */}
       {activeTab === 'payments' && (
-        <section className="mt-6 rounded-3xl border border-sand bg-white p-5 sm:p-6">
-          <h2 className="text-lg font-bold text-ink">รายการชำระเงินและใบเสร็จรับเงิน</h2>
-          <div className="mt-4 overflow-x-auto">
+        <section className="mt-6 rounded-3xl border border-sand bg-white p-4 sm:p-6">
+          <h2 className="text-lg font-bold text-ink">การชำระเงินและใบเสร็จ</h2>
+
+          {/* Mobile Stacked Cards (zero horizontal scrolling on phones) */}
+          <div className="mt-4 space-y-3 md:hidden">
+            {bookings.map((b) => (
+              <div
+                key={b.id}
+                className="rounded-2xl border border-sand/80 bg-cream/60 p-4"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-aqua-deep">{b.code}</span>
+                  {b.payment ? (
+                    <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                      ชำระแล้ว • {b.payment.receiptNo}
+                    </span>
+                  ) : (
+                    <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
+                      รอชำระที่ร้าน
+                    </span>
+                  )}
+                </div>
+                <p className="mt-1.5 text-sm font-bold text-ink">
+                  {b.ownerName} · {b.petName}
+                </p>
+                <p className="text-xs text-muted">{b.roomName}</p>
+                <div className="mt-3 flex items-center justify-between gap-2 border-t border-sand/60 pt-3">
+                  <span className="text-base font-bold tabular-nums text-coral">
+                    ฿{b.totalPrice.toLocaleString()}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setReceiptBookingId(b.id)}
+                    className="min-h-[38px] rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-white hover:bg-coral"
+                  >
+                    {b.payment ? 'พิมพ์ใบเสร็จ' : 'รับชำระเงิน'}
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Semantic Table */}
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="ตารางการชำระเงินและใบเสร็จ"
+            className="mt-4 hidden overflow-x-auto md:block"
+          >
             <table className="w-full min-w-[640px] border-collapse text-left text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-sand text-muted">
@@ -996,32 +1033,32 @@ export default function AdminPortalPage() {
       {/* TAB 6: SUMMARY REPORTS (Print-Ready) */}
       {activeTab === 'reports' && (
         <section className="mt-6 space-y-5">
-          <div className="no-print flex flex-wrap items-end justify-between gap-3 rounded-3xl border border-sand bg-white p-5">
-            <div className="flex flex-wrap items-end gap-3">
-              <label className="block text-xs font-semibold text-muted">
+          <div className="no-print flex flex-col gap-3 rounded-3xl border border-sand bg-white p-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:p-5">
+            <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-end sm:gap-3">
+              <label className="block min-w-0 text-xs font-semibold text-muted">
                 ตั้งแต่วันเช็กอิน
                 <input
                   type="date"
                   value={reportFrom}
                   onChange={(e) => setReportFrom(e.target.value)}
-                  className="mt-1 rounded-xl border border-slate-200 px-3 py-2 text-sm text-ink"
+                  className="mt-1 w-full rounded-xl border border-slate-200 px-2.5 py-2 text-sm text-ink sm:w-auto sm:px-3"
                 />
               </label>
-              <label className="block text-xs font-semibold text-muted">
+              <label className="block min-w-0 text-xs font-semibold text-muted">
                 ถึงวันที่
                 <input
                   type="date"
                   value={reportTo}
                   onChange={(e) => setReportTo(e.target.value)}
-                  className="mt-1 rounded-xl border border-slate-200 px-3 py-2 text-sm text-ink"
+                  className="mt-1 w-full rounded-xl border border-slate-200 px-2.5 py-2 text-sm text-ink sm:w-auto sm:px-3"
                 />
               </label>
-              <label className="block text-xs font-semibold text-muted">
+              <label className="col-span-2 block min-w-0 text-xs font-semibold text-muted sm:col-span-1">
                 โซนสัตว์เลี้ยง
                 <select
                   value={reportSpecies}
                   onChange={(e) => setReportSpecies(e.target.value as 'all' | Species)}
-                  className="mt-1 rounded-xl border border-slate-200 px-3 py-2 text-sm text-ink"
+                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-ink sm:w-auto"
                 >
                   <option value="all">ทั้งหมด</option>
                   <option value="dog">เฉพาะสุนัข</option>
@@ -1033,42 +1070,73 @@ export default function AdminPortalPage() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-2xl bg-ink px-5 py-2.5 text-xs font-semibold text-white hover:bg-slate-800 sm:text-sm"
+              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-2xl bg-ink px-5 py-2.5 text-xs font-semibold text-white hover:bg-slate-800 sm:text-sm"
             >
               <Printer className="h-4 w-4" />
               พิมพ์รายงานสรุป
             </button>
           </div>
 
-          <div className="rounded-3xl border border-sand bg-white p-6">
-            <h2 className="text-xl font-bold text-ink">รายงานสรุปการจองและรายได้ — PawStay Pet Hotel</h2>
+          <div className="rounded-3xl border border-sand bg-white p-4 sm:p-6">
+            <h2 className="text-lg font-bold text-ink sm:text-xl">รายงานสรุปการจองและรายได้</h2>
             <p className="mt-1 text-xs text-muted">
-              ช่วงวันที่: {formatThaiDate(reportFrom)} – {formatThaiDate(reportTo)} • โซน:{' '}
+              {formatThaiDate(reportFrom)} – {formatThaiDate(reportTo)} • โซน:{' '}
               {reportSpecies === 'all' ? 'ทั้งหมด' : reportSpecies === 'dog' ? 'สุนัข' : 'แมว'}
             </p>
 
-            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-sand bg-cream p-4">
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:mt-5 sm:grid-cols-3 sm:gap-4">
+              <div className="rounded-2xl border border-sand bg-cream p-3.5 sm:p-4">
                 <p className="text-xs text-muted">จำนวนการจองทั้งหมด</p>
-                <p className="mt-1 text-2xl font-bold tabular-nums text-ink">
+                <p className="mt-1 text-xl font-bold tabular-nums text-ink sm:text-2xl">
                   {reportBookings.length} รายการ
                 </p>
               </div>
-              <div className="rounded-2xl border border-sand bg-cream p-4">
-                <p className="text-xs text-muted">ยอดรับชำระแล้ว (ออกใบเสร็จ)</p>
-                <p className="mt-1 text-2xl font-bold tabular-nums text-emerald-700">
+              <div className="rounded-2xl border border-sand bg-cream p-3.5 sm:p-4">
+                <p className="text-xs text-muted">รับชำระแล้ว</p>
+                <p className="mt-1 text-xl font-bold tabular-nums text-emerald-700 sm:text-2xl">
                   ฿{reportPaidTotal.toLocaleString()}
                 </p>
               </div>
-              <div className="rounded-2xl border border-sand bg-cream p-4">
-                <p className="text-xs text-muted">มูลค่าการจองรวมทั้งหมด</p>
-                <p className="mt-1 text-2xl font-bold tabular-nums text-coral">
+              <div className="rounded-2xl border border-sand bg-cream p-3.5 sm:p-4">
+                <p className="text-xs text-muted">มูลค่าการจองรวม</p>
+                <p className="mt-1 text-xl font-bold tabular-nums text-coral sm:text-2xl">
                   ฿{reportEstimatedTotal.toLocaleString()}
                 </p>
               </div>
             </div>
 
-            <div className="mt-6 overflow-x-auto">
+            {/* Mobile Stacked Breakdown */}
+            <div className="mt-5 space-y-2.5 md:hidden">
+              {roomTypes.map((room) => {
+                const matched = reportBookings.filter((b) => b.roomId === room.id)
+                const totalNights = matched.reduce((s, b) => s + b.nights, 0)
+                const totalVal = matched.reduce((s, b) => s + b.totalPrice, 0)
+                return (
+                  <div
+                    key={room.id}
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-sand/70 bg-cream/50 px-3.5 py-3"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate text-xs font-bold text-ink">{room.name}</p>
+                      <p className="mt-0.5 text-[11px] text-muted">
+                        {matched.length} รายการ · {totalNights} คืน
+                      </p>
+                    </div>
+                    <span className="shrink-0 text-sm font-bold tabular-nums text-ink">
+                      ฿{totalVal.toLocaleString()}
+                    </span>
+                  </div>
+                )
+              })}
+            </div>
+
+            {/* Desktop Semantic Table */}
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="ตารางสรุปรายได้แยกตามประเภทห้องพัก"
+              className="mt-6 hidden overflow-x-auto md:block"
+            >
               <table className="w-full border-collapse text-left text-xs sm:text-sm">
                 <thead>
                   <tr className="border-y border-sand text-muted">

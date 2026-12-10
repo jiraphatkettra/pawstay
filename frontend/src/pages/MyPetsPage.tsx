@@ -149,10 +149,10 @@ export default function MyPetsPage() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 pt-6 pb-20 sm:pt-8">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-5 flex items-center justify-between gap-2.5 sm:mb-6">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 rounded-full border border-sand bg-white/90 px-4 py-2 text-xs font-semibold text-ink shadow-xs transition hover:border-aqua hover:text-aqua-deep sm:text-sm"
+          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-sand bg-white/90 px-3.5 py-2 text-xs font-semibold text-ink shadow-xs transition hover:border-aqua hover:text-aqua-deep sm:px-4 sm:text-sm"
         >
           <ArrowLeft className="h-4 w-4" />
           กลับหน้าหลัก
@@ -161,17 +161,17 @@ export default function MyPetsPage() {
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-1.5 rounded-full bg-coral px-5 py-2.5 text-xs font-semibold text-white shadow-md shadow-coral/25 transition hover:bg-coral-hover sm:text-sm"
+          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-coral px-4 py-2 text-xs font-semibold text-white shadow-md shadow-coral/25 transition hover:bg-coral-hover sm:px-5 sm:py-2.5 sm:text-sm"
         >
           <Plus className="h-4 w-4" />
-          เพิ่มสัตว์เลี้ยงของฉัน
+          เพิ่มสัตว์เลี้ยง
         </button>
       </div>
 
       <div>
-        <h1 className="text-2xl font-bold text-ink sm:text-3xl">โปรไฟล์สัตว์เลี้ยงของฉัน</h1>
-        <p className="mt-1 text-sm text-muted">
-          บันทึกข้อมูลอาหาร ยา และวันหมดอายุวัคซีนของน้องเก็บไว้ล่วงหน้า เพื่อกดเลือกใช้งานได้ทันทีเมื่อจองห้องพัก
+        <h1 className="text-2xl font-bold text-ink sm:text-3xl">สัตว์เลี้ยงของฉัน</h1>
+        <p className="mt-1 text-xs text-muted sm:text-sm">
+          บันทึกข้อมูลอาหาร ยา และวัคซีนไว้เลือกใช้ตอนจองได้ทันที
         </p>
       </div>
 
@@ -366,20 +366,20 @@ export default function MyPetsPage() {
               </div>
             </div>
 
-            <div className="flex justify-end gap-2.5 border-t border-slate-100 pt-4">
+            <div className="flex gap-2.5 border-t border-slate-100 pt-4 sm:justify-end">
               <button
                 type="button"
                 onClick={() => setFormOpen(false)}
-                className="rounded-xl border border-sand bg-white px-4 py-2 text-sm font-semibold text-muted hover:text-ink"
+                className="min-h-[44px] flex-1 rounded-xl border border-sand bg-white px-4 py-2.5 text-sm font-semibold text-muted hover:text-ink sm:flex-none"
               >
                 ยกเลิก
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-coral px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-coral-hover"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-coral px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-coral-hover sm:flex-none"
               >
                 <Check className="h-4 w-4" />
-                {editingPetId ? 'บันทึกการแก้ไข' : 'เพิ่มสัตว์เลี้ยง'}
+                {editingPetId ? 'บันทึก' : 'เพิ่มสัตว์เลี้ยง'}
               </button>
             </div>
           </form>
@@ -388,14 +388,12 @@ export default function MyPetsPage() {
 
       {/* Pet Cards List */}
       {activePets.length === 0 ? (
-        <div className="mt-8 rounded-3xl border border-sand bg-white p-10 text-center">
+        <div className="mt-8 rounded-3xl border border-sand bg-white p-8 text-center sm:p-10">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sky text-aqua-deep">
             <PawPrint className="h-7 w-7" />
           </div>
           <p className="mt-3 text-base font-bold text-ink">ยังไม่มีข้อมูลสัตว์เลี้ยง</p>
-          <p className="mt-1 text-xs text-muted">
-            เพิ่มโปรไฟล์น้องไว้ล่วงหน้าเพื่อความสะดวกเวลาจองห้องพักในครั้งถัดไป
-          </p>
+          <p className="mt-1 text-xs text-muted">กดปุ่ม “เพิ่มสัตว์เลี้ยง” ด้านบนได้เลย</p>
         </div>
       ) : (
         <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -480,7 +478,7 @@ export default function MyPetsPage() {
                   <button
                     type="button"
                     onClick={() => openEdit(pet)}
-                    className="inline-flex items-center gap-1 rounded-xl border border-sand bg-white px-3 py-1.5 text-xs font-semibold text-ink hover:border-aqua hover:text-aqua-deep"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-sand bg-white px-3.5 py-2 text-xs font-semibold text-ink hover:border-aqua hover:text-aqua-deep"
                   >
                     <Edit3 className="h-3.5 w-3.5" />
                     แก้ไข
@@ -490,7 +488,7 @@ export default function MyPetsPage() {
                     <button
                       type="button"
                       onClick={() => setConfirmDeleteId(pet.id)}
-                      className="inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-medium text-muted hover:bg-red-50 hover:text-red-600"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium text-muted hover:bg-red-50 hover:text-red-600"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       ลบ

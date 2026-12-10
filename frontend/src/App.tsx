@@ -15,12 +15,11 @@ import {
   Phone,
   Menu,
   X,
-  ChevronDown,
+  Plus,
   ClipboardList,
   Sparkles,
   Users,
   AlertCircle,
-  type LucideIcon,
 } from 'lucide-react'
 import { usePetShop } from './context/PetShopContext'
 import type {
@@ -36,14 +35,16 @@ import CareUpdatesPoster from './components/CareUpdatesPoster'
 import MyBookingsDrawer from './components/MyBookingsDrawer'
 import PetLoadingScreen from './components/PetLoadingScreen'
 import PetImage from './components/PetImage'
+import BookingTimeline, { type BookingTimelineStep } from './components/BookingTimeline'
+import GroomingCatMascot from './components/GroomingCatMascot'
+import AnimatedNumber from './components/AnimatedNumber'
 import { addDays, formatThaiDate } from './utils/dates'
 
 const RoomDetailPage = lazy(() => import('./components/RoomDetailPage'))
 const MyPetsPage = lazy(() => import('./pages/MyPetsPage'))
 const AdminPortalPage = lazy(() => import('./pages/AdminPortalPage'))
 
-const HERO_SUBTITLE =
-  'เลือกห้องพักที่เหมาะกับนิสัยของน้อง ระบุอาหาร ยา และวัคซีนล่วงหน้า พร้อมรับภาพถ่ายอัปเดตผ่าน LINE ทุกวัน และชำระค่าบริการที่ร้านวันรับฝาก'
+const HERO_SUBTITLE = 'แยกอาคารหมา–แมว · จองฟรี จ่ายที่ร้านวันรับฝาก'
 
 const FAQ_CATEGORIES: ReadonlyArray<{ id: FaqCategory; label: string }> = [
   { id: 'all', label: 'ทั้งหมด' },
@@ -56,32 +57,32 @@ const FAQ_ITEMS: ReadonlyArray<FaqItem> = [
   {
     category: 'vaccine',
     q: 'ก่อนเข้าพักต้องเตรียมเอกสารหรือฉีดวัคซีนอะไรบ้าง?',
-    a: 'น้องสุนัขและน้องแมวต้องได้รับวัคซีนรวมและวัคซีนพิษสุนัขบ้าครบตามกำหนด (ยังไม่หมดอายุ) รวมถึงหยดยาป้องกันเห็บหมัดภายใน 30 วันก่อนเข้าพัก โดยนำสมุดวัคซีนตัวจริงหรือรูปถ่ายมายืนยันในวันรับฝากครับ',
+    a: 'ต้องมีวัคซีนรวม–พิษสุนัขบ้าไม่หมดอายุ และหยดยากันเห็บหมัดไม่เกิน 30 วัน แสดงสมุดตัวจริงหรือรูปถ่ายหน้าประวัติในวันส่งน้องได้เลยครับ',
   },
   {
     category: 'booking',
     q: 'ต้องโอนมัดจำก่อนไหม หรือชำระเงินอย่างไร?',
-    a: 'สามารถกดจองวันเข้าพักผ่านหน้าเว็บไว้ก่อนได้โดยยังไม่หักเงิน และชำระค่าบริการหน้าเคาน์เตอร์ในวันพาสัตว์เลี้ยงมาส่ง (รับทั้งเงินสดและโอนสแกน QR)',
+    a: 'ไม่ต้องมัดจำครับ กดจองล่วงหน้าผ่านเว็บและชำระที่ร้านวันส่งน้อง (เงินสดหรือโอน QR) พร้อมใบเสร็จทุกครั้ง',
   },
   {
     category: 'care',
-    q: 'น้องกินยากหรือแพ้อาหาร สามารถนำอาหารมาเองได้ไหม?',
-    a: 'นำอาหารประจำ ขนม หรือยาบำรุงของน้องมาเองได้เลยครับ ทางร้านมีตู้เย็นแยกเก็บอาหารสดและตารางป้อนอาหาร-ป้อนยาตามเวลาที่เจ้าของระบุไว้ในใบจอง',
+    q: 'น้องกินยากหรือแพ้อาหาร นำอาหารมาเองได้ไหม?',
+    a: 'แนะนำให้นำอาหารประจำของน้องมาเองครับ ทางร้านมีตู้เย็นเก็บอาหารสด อุ่นอาหาร และป้อนยาตามเวลาที่ระบุในใบจอง',
   },
   {
     category: 'vaccine',
-    q: 'หากน้องป่วยหรือมีอาการผิดปกติระหว่างเข้าพัก ร้านดูแลอย่างไร?',
-    a: 'พี่เลี้ยงจะสังเกตอาการและถ่ายอัปเดตส่งให้ดูทาง LINE ทุกวัน หากพบอาการผิดปกติจะรีบโทรแจ้งเจ้าของทันที และนำส่งคลินิกสัตวแพทย์คู่สัญญาใกล้ร้านซึ่งดูแลตลอด 24 ชั่วโมง',
+    q: 'หากน้องมีอาการผิดปกติระหว่างเข้าพัก ร้านดูแลอย่างไร?',
+    a: 'พี่เลี้ยงสังเกตอาการทุกมื้อ หากผิดปกติจะโทรแจ้งเจ้าของทันทีและพานำส่งคลินิกสัตวแพทย์คู่สัญญาในซอยเอกมัย 24 ชม.',
   },
   {
     category: 'booking',
-    q: 'สามารถเลื่อนวันเข้าพักหรือเพิ่มวันฝากระหว่างเข้าพักได้ไหม?',
-    a: 'สามารถแจ้งเลื่อนวันเข้าพักล่วงหน้าอย่างน้อย 24 ชั่วโมง หรือแจ้งขยายวันพักเพิ่มเติมผ่านทาง LINE @pawstay ได้ทันทีโดยไม่มีค่าธรรมเนียมเปลี่ยนแปลงครับ',
+    q: 'รับน้องเกิน 18:00 น. หรือขอเลื่อนวันเข้าพักได้ไหม?',
+    a: 'เลื่อนวันฟรีหากแจ้งล่วงหน้าอย่างน้อย 24 ชม. ทาง LINE @pawstay รับช้าได้ถึง 19:00 น. (+฿150/ห้อง)',
   },
   {
     category: 'care',
-    q: 'พี่เลี้ยงส่งรูปหรือคลิปอัปเดตให้ดูวันละกี่ครั้ง?',
-    a: 'ส่งรายงานภาพถ่ายและบันทึกมื้ออาหาร-ขับถ่ายทุกวันผ่าน LINE ของร้าน พร้อมอัปเดตเพิ่มเติมหากน้องมีกิจกรรมพิเศษหรือช่วงป้อนยาตามตารางครับ',
+    q: 'พี่เลี้ยงส่งรูปอัปเดตให้ดูวันละกี่ครั้ง?',
+    a: 'ส่งรูปพร้อมบันทึกอาหารและการขับถ่ายวันละ 3 รอบ (08:30, 14:00 และ 18:00 น.) ทาง LINE @pawstay ครับ',
   },
 ]
 
@@ -121,57 +122,47 @@ const RIBBON_ITEMS: readonly string[] = [
   'ชำระค่าบริการที่ร้านวันรับฝาก',
 ]
 
-interface TimelineStep {
-  step: string
-  icon: LucideIcon
-  dotClass: string
-  connectorClass: string
-  iconWrapClass: string
-  labelClass: string
-  title: string
-  desc: string
-}
-
-const TIMELINE_STEPS: readonly TimelineStep[] = [
+const TIMELINE_STEPS: readonly BookingTimelineStep[] = [
   {
     step: '01',
     icon: MessageCircle,
-    dotClass: 'bg-line ring-[#e8f8ee]',
-    connectorClass: 'from-line/70 to-aqua/70',
+    activeNodeClass: 'border-line bg-line text-white shadow-[0_6px_18px_-4px_rgba(6,199,85,0.55)]',
+    activeCardClass: 'border-line/35',
     iconWrapClass: 'bg-[#e8f8ee] text-[#059640]',
     labelClass: 'text-[#059640]',
-    title: 'เชื่อมต่อบัญชี LINE เพื่อรับแจ้งเตือน',
-    desc: 'ผูกบัญชี LINE เพียงครั้งเดียวเพื่อรับลิงก์ติดตามผล รูปถ่ายประจำวัน และแจ้งเตือนสถานะการจองอัตโนมัติ',
+    title: 'เชื่อมต่อ LINE @pawstay',
+    desc: 'รับยืนยันคิวและรูปอัปเดตประจำวัน',
   },
   {
     step: '02',
     icon: PawPrint,
-    dotClass: 'bg-aqua ring-sky',
-    connectorClass: 'from-aqua/70 to-[#d98a32]/70',
+    activeNodeClass: 'border-aqua bg-aqua text-white shadow-[0_6px_18px_-4px_rgba(21,188,208,0.55)]',
+    activeCardClass: 'border-aqua/40',
     iconWrapClass: 'bg-sky text-aqua-deep',
     labelClass: 'text-aqua-deep',
-    title: 'ระบุข้อมูลสัตว์เลี้ยง อาหาร และวัคซีน',
-    desc: 'กรอกชื่อ สายพันธุ์ อาหารที่แพ้ ตารางป้อนยา และแนบภาพสมุดวัคซีนไว้ให้พี่เลี้ยงเตรียมห้องรอรับ',
+    title: 'เลือกห้องและกรอกข้อมูลน้อง',
+    desc: 'ระบุอาหาร ยา และแนบสมุดวัคซีน',
   },
   {
     step: '03',
     icon: Clock,
-    dotClass: 'bg-[#d98a32] ring-[#fdf1e2]',
-    connectorClass: 'from-[#d98a32]/70 to-coral/70',
+    activeNodeClass:
+      'border-[#d98a32] bg-[#d98a32] text-white shadow-[0_6px_18px_-4px_rgba(217,138,50,0.55)]',
+    activeCardClass: 'border-[#d98a32]/40',
     iconWrapClass: 'bg-[#fdf1e2] text-[#c77924]',
     labelClass: 'text-[#c77924]',
-    title: 'เลือกวันเข้าพักและรอการยืนยัน',
-    desc: 'เลือกห้องพักตามช่วงวันที่ต้องการ พี่เลี้ยงตรวจสอบความพร้อมและส่งข้อความยืนยันกลับผ่าน LINE',
+    title: 'รอพี่เลี้ยงยืนยันคิวห้อง',
+    desc: 'ตรวจวัคซีนและแจ้งยืนยันกลับทาง LINE',
   },
   {
     step: '04',
     icon: Receipt,
-    dotClass: 'bg-coral ring-[#fff0ea]',
-    connectorClass: '',
+    activeNodeClass: 'border-coral bg-coral text-white shadow-[0_6px_18px_-4px_rgba(255,107,61,0.55)]',
+    activeCardClass: 'border-coral/40',
     iconWrapClass: 'bg-[#fff0ea] text-coral',
     labelClass: 'text-coral',
-    title: 'พาน้องมาเช็กอินและชำระเงินที่ร้าน',
-    desc: 'ตรวจสุขภาพเบื้องต้นร่วมกันหน้าเคาน์เตอร์ ชำระค่าบริการพร้อมรับใบเสร็จรับเงินอย่างเป็นระบบ',
+    title: 'เช็กอินและชำระเงินที่ร้าน',
+    desc: 'ตรวจสุขภาพเบื้องต้นและจ่ายวันรับฝาก',
   },
 ]
 
@@ -187,7 +178,7 @@ function NotFoundView({ onGoRooms }: { onGoRooms: () => void }) {
         </p>
         <h1 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">ไม่พบห้องพักที่คุณค้นหา</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          ไม่พบห้องพักตามลิงก์นี้ ห้องอาจถูกปิดปรับปรุงหรือเปลี่ยนชื่อไปแล้ว คุณสามารถกลับไปเลือกดูห้องพักทั้งหมดที่เปิดให้บริการได้เลยครับ
+          ลิงก์นี้อาจถูกเปลี่ยนหรือห้องพักปิดปรับปรุงชั่วคราว คุณสามารถกลับไปดูห้องพักที่เปิดให้บริการทั้งหมดได้ครับ
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
@@ -226,7 +217,7 @@ function RoomDetailRoute({
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
-    headingRef.current?.focus()
+    headingRef.current?.focus({ preventScroll: true })
   }, [roomId])
 
   if (!room) {
@@ -541,9 +532,9 @@ export default function App() {
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
                 aria-label="เปิดเมนูนำทาง"
                 aria-expanded={mobileMenuOpen}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-ink transition hover:bg-slate-100 md:hidden focus-visible:outline-2 focus-visible:outline-aqua"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink transition hover:bg-slate-100 md:hidden focus-visible:outline-2 focus-visible:outline-aqua"
               >
-                {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+                {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>
 
               <Link
@@ -572,7 +563,7 @@ export default function App() {
                   : 'hover:bg-slate-100/70 hover:text-ink'
                   }`}
               >
-                ห้องพัก &amp; ราคา
+                ห้องพัก
               </button>
               <button
                 type="button"
@@ -582,7 +573,7 @@ export default function App() {
                   : 'hover:bg-slate-100/70 hover:text-ink'
                   }`}
               >
-                อัปเดตผ่าน LINE
+                อัปเดต LINE
               </button>
               <Link
                 to="/my-pets"
@@ -591,7 +582,7 @@ export default function App() {
                   : 'hover:bg-slate-100/70 hover:text-ink'
                   }`}
               >
-                สัตว์เลี้ยงของฉัน
+                สัตว์เลี้ยง
               </Link>
               <button
                 type="button"
@@ -601,7 +592,7 @@ export default function App() {
                   : 'hover:bg-slate-100/70 hover:text-ink'
                   }`}
               >
-                คำถามที่พบบ่อย
+                คำถามพบบ่อย
               </button>
             </div>
 
@@ -610,12 +601,12 @@ export default function App() {
                 type="button"
                 aria-label={`เปิดรายการจองของฉัน (${bookings.length} รายการ)`}
                 onClick={() => setMyBookingsOpen(true)}
-                className="relative hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-sand bg-white/90 px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-aqua hover:text-aqua-deep md:inline-flex lg:px-3.5 lg:py-2 focus-visible:outline-2 focus-visible:outline-aqua"
+                className="relative inline-flex h-10 w-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-sand bg-white/90 text-xs font-semibold text-ink transition hover:border-aqua hover:text-aqua-deep md:h-auto md:w-auto md:px-3 md:py-1.5 lg:px-3.5 lg:py-2 focus-visible:outline-2 focus-visible:outline-aqua"
               >
                 <ClipboardList className="h-4 w-4 shrink-0 text-aqua-deep" />
                 <span className="hidden lg:inline">การจองของฉัน</span>
                 {bookings.length > 0 && (
-                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-coral px-1 text-[10px] font-bold text-white">
+                  <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-coral px-1 text-[10px] font-bold text-white md:static">
                     {bookings.length}
                   </span>
                 )}
@@ -635,7 +626,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleNavbarBookClick}
-                className="whitespace-nowrap rounded-full bg-ink px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 sm:px-4 sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="min-h-[40px] whitespace-nowrap rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 จองห้องพัก
               </button>
@@ -648,30 +639,30 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => navigateToSection('rooms')}
-                  className="rounded-xl px-3 py-2 text-left transition hover:bg-white/80"
+                  className="min-h-[44px] rounded-xl px-3.5 py-2.5 text-left transition hover:bg-white/80"
                 >
                   ห้องพัก &amp; ราคา
                 </button>
                 <button
                   type="button"
                   onClick={() => navigateToSection('care-updates')}
-                  className="rounded-xl px-3 py-2 text-left transition hover:bg-white/80"
+                  className="min-h-[44px] rounded-xl px-3.5 py-2.5 text-left transition hover:bg-white/80"
                 >
-                  อัปเดตผ่าน LINE
+                  อัปเดต LINE
                 </button>
                 <Link
                   to="/my-pets"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-xl px-3 py-2 transition hover:bg-white/80"
+                  className="flex min-h-[44px] items-center rounded-xl px-3.5 py-2.5 transition hover:bg-white/80"
                 >
                   สัตว์เลี้ยงของฉัน ({activePets.length})
                 </Link>
                 <button
                   type="button"
                   onClick={() => navigateToSection('faq')}
-                  className="rounded-xl px-3 py-2 text-left transition hover:bg-white/80"
+                  className="min-h-[44px] rounded-xl px-3.5 py-2.5 text-left transition hover:bg-white/80"
                 >
-                  คำถามที่พบบ่อย
+                  คำถามพบบ่อย
                 </button>
 
                 <div className="my-1 border-t border-slate-200/70" />
@@ -679,42 +670,21 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => {
-                    setMobileMenuOpen(false)
-                    setMyBookingsOpen(true)
-                  }}
-                  className="flex items-center justify-between rounded-xl px-3 py-2 text-left transition hover:bg-white/80"
-                >
-                  <span className="inline-flex items-center gap-2">
-                    <ClipboardList className="h-4 w-4 text-aqua-deep" />
-                    การจองของฉัน
-                  </span>
-                  {bookings.length > 0 && (
-                    <span className="rounded-full bg-coral px-2 py-0.5 text-xs font-bold text-white">
-                      {bookings.length}
-                    </span>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
                     void toggleLineConnection()
                     setMobileMenuOpen(false)
                   }}
-                  className="flex items-center justify-between rounded-xl bg-[#e8f8ee] px-3 py-2.5 text-left text-xs font-semibold text-[#059640] transition hover:bg-emerald-100"
+                  className="flex min-h-[44px] items-center justify-between rounded-xl bg-[#e8f8ee] px-3.5 py-2.5 text-left text-xs font-semibold text-[#059640] transition hover:bg-emerald-100"
                 >
                   <span className="inline-flex items-center gap-2">
                     <MessageCircle className="h-4 w-4" />
-                    {connectedLineUser
-                      ? 'คุณพลอย (ออกจากระบบ)'
-                      : 'เข้าสู่ระบบด้วย LINE เพื่อรับแจ้งเตือน'}
+                    {connectedLineUser ? 'คุณพลอย (ออกจากระบบ)' : 'เข้าสู่ระบบด้วย LINE'}
                   </span>
                 </button>
 
                 <Link
                   to="/admin"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="mt-1 inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-muted hover:bg-white/80 hover:text-ink"
+                  className="flex min-h-[44px] items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-muted hover:bg-white/80 hover:text-ink"
                 >
                   <ShieldCheck className="h-4 w-4 text-aqua-deep" />
                   ระบบผู้ดูแลร้าน (Admin)
@@ -727,9 +697,9 @@ export default function App() {
             <div className="glass-panel-strong mt-2 ml-auto max-w-sm rounded-2xl p-4 text-sm text-ink">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="font-bold">เข้าสู่ระบบด้วย LINE ของร้าน</p>
+                  <p className="font-bold">รับแจ้งเตือนผ่าน LINE @pawstay</p>
                   <p className="mt-1 text-xs leading-relaxed text-muted">
-                    เพื่อรับการแจ้งเตือนสถานะการจอง ภาพถ่ายน้องตอนทานอาหาร และเวลาพร้อมรับกลับส่งตรงเข้าแชท LINE ของคุณ
+                    เชื่อมต่อไว้เพื่อรับสถานะการจอง ภาพถ่ายน้องตอนทานอาหารวันละ 3 รอบ และแจ้งเวลาพร้อมรับกลับ
                   </p>
                 </div>
                 <button
@@ -767,12 +737,12 @@ export default function App() {
             <main>
               <section className="relative mx-auto max-w-6xl overflow-x-clip px-4 pt-6 pb-14 sm:pt-10 sm:pb-20">
                 <p className="mb-2.5 text-center text-xs font-semibold tracking-wide text-aqua-deep sm:text-sm md:hidden">
-                  โรงแรมรับฝากเลี้ยงสุนัขและแมว • แยกอาคารสุนัข–แมว
+                  ซอยเอกมัย 12 · กรุงเทพฯ · แยกอาคารสุนัข–แมว
                 </p>
 
                 <div className="mb-5 text-center md:hidden">
                   <h1 className="text-2xl leading-snug font-bold text-ink sm:text-3xl">
-                    ฝากน้องไว้ อุ่นใจเหมือนอยู่บ้าน
+                    ห้องพักรับฝากสุนัขและแมว ที่เงียบสงบและเป็นส่วนตัว
                   </h1>
                   <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted">
                     {HERO_SUBTITLE}
@@ -830,13 +800,11 @@ export default function App() {
                   </div>
 
                   <div className="z-20 hidden md:absolute md:top-24 md:left-0 md:block md:w-72 md:text-left">
-                    <p className="text-xs font-bold tracking-wider text-aqua-deep uppercase">
-                      โรงแรมสัตว์เลี้ยงสุดพิเศษ
+                    <p className="text-xs font-bold tracking-wider text-aqua-deep">
+                      ซอยเอกมัย 12 · กรุงเทพฯ
                     </p>
-                    <h1 className="mt-2 text-3xl leading-snug font-bold text-ink lg:text-4xl">
-                      ฝากน้องไว้
-                      <br />
-                      อุ่นใจเหมือนอยู่บ้าน
+                    <h1 className="mt-2 text-2xl leading-snug font-bold text-ink lg:text-3xl">
+                      ห้องพักรับฝากสุนัขและแมว ที่เงียบสงบและเป็นส่วนตัว
                     </h1>
                     <p className="mt-3 text-sm leading-relaxed text-muted">{HERO_SUBTITLE}</p>
                   </div>
@@ -854,8 +822,8 @@ export default function App() {
                 </div>
 
                 <div className="glass-panel-strong relative z-30 mx-auto -mt-8 max-w-4xl rounded-3xl p-4 sm:-mt-14 sm:p-6">
-                  <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-12">
-                    <div className="min-w-0 lg:col-span-4">
+                  <div className="grid grid-cols-2 items-end gap-2.5 sm:gap-3 lg:grid-cols-12">
+                    <div className="col-span-2 min-w-0 lg:col-span-4">
                       <span className="mb-1.5 block text-xs font-semibold text-muted">
                         ประเภทสัตว์เลี้ยง
                       </span>
@@ -875,7 +843,7 @@ export default function App() {
                               type="button"
                               aria-pressed={active}
                               onClick={() => setSpeciesFilter(opt.id)}
-                              className={`flex min-w-0 items-center justify-center gap-1 rounded-xl px-2 py-2 text-xs font-semibold whitespace-nowrap transition focus-visible:outline-2 focus-visible:outline-aqua ${active ? 'bg-white text-coral shadow-xs' : 'text-muted hover:text-ink'
+                              className={`flex min-h-[40px] min-w-0 items-center justify-center gap-1 rounded-xl px-2 py-2 text-xs font-semibold whitespace-nowrap transition focus-visible:outline-2 focus-visible:outline-aqua ${active ? 'bg-white text-coral shadow-xs' : 'text-muted hover:text-ink'
                                 }`}
                             >
                               <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -890,9 +858,9 @@ export default function App() {
                       <span className="mb-1.5 flex items-center justify-between gap-1 text-xs font-semibold text-muted">
                         <span className="inline-flex items-center gap-1">
                           <CalendarDays className="h-3.5 w-3.5 text-aqua" />
-                          วันเช็กอิน
+                          เช็กอิน
                         </span>
-                        <span className="font-normal text-aqua-deep">
+                        <span className="hidden font-normal text-aqua-deep sm:inline">
                           {formatThaiDate(checkIn)}
                         </span>
                       </span>
@@ -903,7 +871,7 @@ export default function App() {
                         min={todayStr}
                         value={checkIn}
                         onChange={(e) => handleDatesChange(e.target.value, checkOut)}
-                        className="w-full min-w-0 rounded-xl border border-slate-200/90 bg-white/95 px-3 py-2.5 text-sm font-medium outline-none focus:border-aqua"
+                        className="w-full min-w-0 rounded-xl border border-slate-200/90 bg-white/95 px-2.5 py-2.5 text-sm font-medium outline-none focus:border-aqua sm:px-3"
                       />
                     </label>
 
@@ -911,9 +879,9 @@ export default function App() {
                       <span className="mb-1.5 flex items-center justify-between gap-1 text-xs font-semibold text-muted">
                         <span className="inline-flex items-center gap-1">
                           <CalendarDays className="h-3.5 w-3.5 text-coral" />
-                          วันเช็กเอาท์ ({nights} คืน)
+                          เช็กเอาท์ ({nights} คืน)
                         </span>
-                        <span className="font-normal text-coral">{formatThaiDate(checkOut)}</span>
+                        <span className="hidden font-normal text-coral sm:inline">{formatThaiDate(checkOut)}</span>
                       </span>
                       <input
                         id="dock-checkout"
@@ -922,15 +890,15 @@ export default function App() {
                         min={addDays(checkIn, 1)}
                         value={checkOut}
                         onChange={(e) => handleDatesChange(checkIn, e.target.value)}
-                        className="w-full min-w-0 rounded-xl border border-slate-200/90 bg-white/95 px-3 py-2.5 text-sm font-medium outline-none focus:border-aqua"
+                        className="w-full min-w-0 rounded-xl border border-slate-200/90 bg-white/95 px-2.5 py-2.5 text-sm font-medium outline-none focus:border-aqua sm:px-3"
                       />
                     </label>
 
-                    <div className="min-w-0 lg:col-span-2">
+                    <div className="col-span-2 min-w-0 lg:col-span-2">
                       <button
                         type="button"
                         onClick={() => navigateToSection('rooms')}
-                        className="flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-2xl bg-coral px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-coral/25 transition hover:bg-coral-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
+                        className="flex min-h-[44px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-2xl bg-coral px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-coral/25 transition hover:bg-coral-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
                       >
                         เช็กห้องว่าง
                         <ArrowRight className="h-4 w-4 shrink-0" />
@@ -961,7 +929,7 @@ export default function App() {
                   className="pointer-events-none absolute -bottom-20 right-12 h-72 w-72 rounded-full bg-[#fed7aa]/40 blur-3xl"
                 />
 
-                <ScrollReveal className="relative mx-auto max-w-6xl px-4 py-12 pb-52 sm:py-16 sm:pb-16 lg:py-20">
+                <ScrollReveal className="relative mx-auto max-w-6xl px-4 py-10 pb-36 sm:py-16 sm:pb-16 lg:py-20">
                   <span
                     aria-hidden="true"
                     className="font-display-chunky pointer-events-none absolute -bottom-3 left-4 hidden select-none text-[96px] leading-none font-bold tracking-tight text-aqua-deep/[0.045] lg:block"
@@ -969,110 +937,96 @@ export default function App() {
                     SAFE STAY
                   </span>
 
-                  <div className="relative z-10 grid grid-cols-1 items-center gap-10 sm:pr-48 md:pr-56 lg:grid-cols-12 lg:gap-10 lg:pr-60 xl:pr-56 2xl:pr-28">
+                  <div className="relative z-10 grid grid-cols-1 items-center gap-8 sm:pr-48 md:pr-56 lg:grid-cols-12 lg:gap-10 lg:pr-60 xl:pr-56 2xl:pr-28">
                     {/* Left column: Open editorial headline, typographic metrics & actions */}
                     <div className="lg:col-span-6">
                       <p className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-aqua-deep">
                         <ShieldCheck className="h-4 w-4" />
                         มาตรฐานความปลอดภัยก่อนเข้าพัก
                       </p>
-                      <h2 className="mt-3 text-2xl leading-snug font-bold text-ink sm:text-3xl lg:text-[32px]">
-                        ดูแลน้องอย่างใส่ใจในพื้นที่ที่ออกแบบเพื่อความสบายใจของสัตว์เลี้ยง
+                      <h2 className="mt-2.5 text-2xl leading-snug font-bold text-ink sm:text-3xl lg:text-[32px]">
+                        พื้นที่เงียบสงบ ให้น้องปรับตัวได้ตั้งแต่วันแรก
                       </h2>
-                      <p className="mt-3.5 text-sm leading-relaxed text-muted">
-                        คัดกรองสุขภาพและวัคซีนก่อนเข้าพักทุกตัว พร้อมจัดโซนพักผ่อนให้เงียบสงบ ฆ่าเชื้อด้วยน้ำยาปลอดภัยต่อสัตว์ทุกวัน เพื่อให้น้องปรับตัวได้ไวตั้งแต่วันแรก
-                      </p>
 
                       {/* Editorial metric strip — open typography with hairlines, no boxes */}
-                      <dl className="mt-6 grid grid-cols-3 divide-x divide-ink/10 border-y border-ink/10 py-4">
-                        <div className="pr-3">
-                          <dt className="font-display-chunky text-lg font-bold text-ink sm:text-xl">
+                      <dl className="mt-5 grid grid-cols-3 divide-x divide-ink/10 border-y border-ink/10 py-3.5 sm:mt-6 sm:py-4">
+                        <div className="pr-2.5 sm:pr-3">
+                          <dt className="font-display-chunky text-base font-bold text-ink sm:text-xl">
                             24–25°C
                           </dt>
                           <dd className="mt-0.5 text-[11px] leading-snug text-muted">
-                            คุมอุณหภูมิห้องตลอดวัน
+                            แอร์ตลอดวัน
                           </dd>
                         </div>
-                        <div className="px-3">
-                          <dt className="font-display-chunky text-lg font-bold text-coral sm:text-xl">
+                        <div className="px-2.5 sm:px-3">
+                          <dt className="font-display-chunky text-base font-bold text-coral sm:text-xl">
                             100%
                           </dt>
                           <dd className="mt-0.5 text-[11px] leading-snug text-muted">
-                            แยกอาคารสุนัข–แมว
+                            แยกตึกหมา–แมว
                           </dd>
                         </div>
-                        <div className="pl-3">
-                          <dt className="font-display-chunky text-lg font-bold text-aqua-deep sm:text-xl">
+                        <div className="pl-2.5 sm:pl-3">
+                          <dt className="font-display-chunky text-base font-bold text-aqua-deep sm:text-xl">
                             24 ชม.
                           </dt>
                           <dd className="mt-0.5 text-[11px] leading-snug text-muted">
-                            สัตวแพทย์คู่สัญญา
+                            สัตวแพทย์ใกล้ร้าน
                           </dd>
                         </div>
                       </dl>
 
-                      <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setSpeciesFilter('cat')
-                            navigateToSection('rooms')
-                          }}
-                          className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-aqua px-5 py-2.5 text-xs font-semibold text-white shadow-md shadow-aqua/25 transition hover:bg-aqua-deep sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua"
-                        >
-                          ดูห้องเฉพาะน้องแมว
-                          <ArrowRight className="h-4 w-4" />
-                        </button>
+                      <div className="mt-5 sm:mt-6">
                         <Link
                           to="/my-pets"
-                          className="group/link inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-ink underline decoration-ink/25 underline-offset-4 transition hover:text-aqua-deep hover:decoration-aqua-deep sm:text-sm focus-visible:outline-2 focus-visible:outline-aqua"
+                          className="inline-flex min-h-[42px] items-center gap-2 whitespace-nowrap rounded-full bg-aqua px-5 py-2.5 text-xs font-semibold text-white shadow-md shadow-aqua/25 transition hover:bg-aqua-deep sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua"
                         >
                           บันทึกประวัติวัคซีนล่วงหน้า
-                          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-0.5" />
+                          <ArrowRight className="h-4 w-4" />
                         </Link>
                       </div>
                     </div>
 
                     {/* Middle-right column: Open numbered editorial list — zero cards or icon boxes */}
                     <ol className="divide-y divide-ink/10 lg:col-span-6">
-                      <li className="flex items-baseline gap-4 pb-5">
-                        <span className="font-display-chunky shrink-0 text-2xl font-bold text-aqua/75">
+                      <li className="flex items-baseline gap-3.5 pb-4 sm:gap-4 sm:pb-5">
+                        <span className="font-display-chunky shrink-0 text-xl font-bold text-aqua/75 sm:text-2xl">
                           01
                         </span>
                         <div className="min-w-0">
                           <h3 className="text-sm font-bold text-ink sm:text-base">
-                            ตรวจสมุดวัคซีนและป้องกันเห็บหมัดครบทุกตัว
+                            ตรวจวัคซีนและกันเห็บหมัดทุกตัว
                           </h3>
-                          <p className="mt-1 text-xs leading-relaxed text-muted sm:text-sm">
-                            ตรวจสอบประวัติวัคซีนรวม พิษสุนัขบ้า และการหยดยาป้องกันเห็บหมัดก่อนเช็กอินทุกครั้ง เพื่อความปลอดภัยของน้องทุกห้อง
+                          <p className="mt-0.5 text-xs text-muted sm:text-sm">
+                            วัคซีนรวม พิษสุนัขบ้า และกันเห็บหมัดไม่เกิน 30 วัน
                           </p>
                         </div>
                       </li>
 
-                      <li className="flex items-baseline gap-4 py-5">
-                        <span className="font-display-chunky shrink-0 text-2xl font-bold text-coral/75">
+                      <li className="flex items-baseline gap-3.5 py-4 sm:gap-4 sm:py-5">
+                        <span className="font-display-chunky shrink-0 text-xl font-bold text-coral/75 sm:text-2xl">
                           02
                         </span>
                         <div className="min-w-0">
                           <h3 className="text-sm font-bold text-ink sm:text-base">
-                            แยกอาคารสุนัขและแมวออกจากกันเด็ดขาด
+                            แยกตึกและระบบแอร์สุนัข–แมว 100%
                           </h3>
-                          <p className="mt-1 text-xs leading-relaxed text-muted sm:text-sm">
-                            แยกโซนพักผ่อนและระบบหมุนเวียนอากาศชัดเจน ลดเสียงเห่าและกลิ่นรบกวนให้น้องแมวและน้องหมาพักผ่อนได้เต็มที่
+                          <p className="mt-0.5 text-xs text-muted sm:text-sm">
+                            โซนแมวไร้เสียงเห่า โซนสุนัขพื้นกันลื่นไม่ขังกรง
                           </p>
                         </div>
                       </li>
 
-                      <li className="flex items-baseline gap-4 pt-5">
-                        <span className="font-display-chunky shrink-0 text-2xl font-bold text-emerald-600/75">
+                      <li className="flex items-baseline gap-3.5 pt-4 sm:gap-4 sm:pt-5">
+                        <span className="font-display-chunky shrink-0 text-xl font-bold text-emerald-600/75 sm:text-2xl">
                           03
                         </span>
                         <div className="min-w-0">
                           <h3 className="text-sm font-bold text-ink sm:text-base">
-                            คลินิกสัตวแพทย์คู่สัญญาพร้อมดูแล 24 ชม.
+                            คลินิกสัตวแพทย์คู่สัญญา 24 ชม.
                           </h3>
-                          <p className="mt-1 text-xs leading-relaxed text-muted sm:text-sm">
-                            พี่เลี้ยงสังเกตอาการใกล้ชิดทุกวัน และพร้อมประสานงานคลินิกใกล้ร้านทันทีหากน้องมีอาการผิดปกติ
+                          <p className="mt-0.5 text-xs text-muted sm:text-sm">
+                            พบอาการผิดปกติโทรแจ้งและนำส่งคลินิกทันที
                           </p>
                         </div>
                       </li>
@@ -1158,7 +1112,7 @@ export default function App() {
                             type="button"
                             aria-pressed={active}
                             onClick={() => setPetCountFilter(opt.count)}
-                            className={`rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap transition focus-visible:outline-2 focus-visible:outline-aqua ${active
+                            className={`rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition sm:py-1 focus-visible:outline-2 focus-visible:outline-aqua ${active
                               ? 'bg-sky text-aqua-deep'
                               : 'text-muted hover:bg-ink/5 hover:text-ink'
                               }`}
@@ -1232,24 +1186,14 @@ export default function App() {
                                 height={900}
                                 className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
                               />
-                              <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between gap-1.5">
-                                <span className="glass-panel-strong inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold text-ink">
-                                  {room.species === 'cat' ? (
-                                    <Cat className="h-3 w-3 text-aqua-deep" />
-                                  ) : (
-                                    <Dog className="h-3 w-3 text-coral" />
-                                  )}
-                                  {room.badge}
-                                </span>
-                                <span
-                                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold shadow-xs ${isSoldOut
-                                    ? 'bg-slate-700 text-white'
-                                    : 'bg-emerald-600/95 text-white'
-                                    }`}
-                                >
-                                  {isSoldOut ? 'เต็มแล้ว' : `ว่าง ${room.availableCount}`}
-                                </span>
-                              </div>
+                              <span
+                                className={`absolute top-2.5 right-2.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold shadow-xs ${isSoldOut
+                                  ? 'bg-slate-700 text-white'
+                                  : 'bg-emerald-600/95 text-white'
+                                  }`}
+                              >
+                                {isSoldOut ? 'เต็มแล้ว' : `ว่าง ${room.availableCount}`}
+                              </span>
                             </Link>
 
                             <div className="p-4 pb-3">
@@ -1293,8 +1237,8 @@ export default function App() {
                               <p className="text-[11px] text-muted">
                                 ฿{room.pricePerNight.toLocaleString()} / ห้อง / คืน
                               </p>
-                              <p className="text-base font-bold tabular-nums text-coral">
-                                ฿{estimated.toLocaleString()}
+                              <p className="text-base font-bold text-coral">
+                                <AnimatedNumber value={estimated} prefix="฿" />
                                 <span className="ml-1 text-[11px] font-normal text-muted">
                                   / {nights} คืน
                                 </span>
@@ -1305,7 +1249,7 @@ export default function App() {
                               to={`/rooms/${encodeURIComponent(room.id)}`}
                               className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl bg-ink px-3 py-2 text-xs font-semibold text-white transition hover:bg-coral focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
                             >
-                              อ่านเพิ่มเติม
+                              ดูห้อง
                               <ArrowRight className="h-3.5 w-3.5" />
                             </Link>
                           </div>
@@ -1320,84 +1264,42 @@ export default function App() {
 
               <section
                 id="how-it-works"
-                className="scroll-mt-24 mx-auto max-w-6xl px-4 py-10 sm:scroll-mt-28 sm:py-16"
+                className="scroll-mt-24 mx-auto max-w-6xl px-4 py-12 sm:scroll-mt-28 sm:py-20"
               >
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-                  <ScrollReveal className="lg:col-span-5">
+                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+                  <ScrollReveal className="lg:sticky lg:top-28 lg:col-span-5">
                     <h2 className="text-2xl leading-snug font-bold text-ink sm:text-3xl">
-                      ขั้นตอนการจองและเตรียมตัวก่อนเข้าพัก
+                      ขั้นตอนการจอง
                     </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-muted">
-                      เราออกแบบขั้นตอนให้ไม่ยุ่งยาก เพื่อให้น้องปรับตัวเข้ากับห้องพักใหม่ได้อย่างราบรื่นตั้งแต่วันแรก
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                      จองออนไลน์ได้ 24 ชม. พี่เลี้ยงตรวจวัคซีนและยืนยันคิวทาง LINE
                     </p>
 
-                    <div className="mt-8 border-t border-ink/10 pt-6">
-                      <p className="text-sm font-bold text-ink">สิ่งที่ต้องเตรียมมาในวันส่งน้อง</p>
-                      <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-muted sm:text-sm">
+                    <div className="mt-6 border-t border-ink/10 pt-5 sm:mt-8 sm:pt-6">
+                      <p className="text-sm font-bold text-ink">สิ่งที่ควรเตรียมวันส่งน้อง</p>
+                      <ul className="mt-3 space-y-2 text-xs leading-relaxed text-muted sm:text-sm">
                         <li className="flex items-start gap-2.5">
                           <Check className="mt-0.5 h-4 w-4 shrink-0 text-aqua-deep" />
-                          <span>สมุดวัคซีนตัวจริง หรือภาพถ่ายหน้าประวัติวัคซีนล่าสุด</span>
+                          <span>สมุดวัคซีนตัวจริงหรือรูปถ่ายหน้าประวัติ</span>
                         </li>
                         <li className="flex items-start gap-2.5">
                           <Check className="mt-0.5 h-4 w-4 shrink-0 text-aqua-deep" />
-                          <span>อาหารประจำตัวของน้อง (ช่วยลดอาการท้องเสียจากการเปลี่ยนอาหาร)</span>
+                          <span>อาหารประจำตัวของน้อง</span>
                         </li>
                         <li className="flex items-start gap-2.5">
                           <Check className="mt-0.5 h-4 w-4 shrink-0 text-aqua-deep" />
-                          <span>เวลารับ–ส่งน้อง (เช็กอิน / เช็กเอาท์): 10:00–18:00 น. ทุกวัน</span>
+                          <span>ผ้าห่มหรือของเล่นชิ้นโปรด (ถ้ามี)</span>
+                        </li>
+                        <li className="flex items-start gap-2.5">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-aqua-deep" />
+                          <span>รับ–ส่ง 10:00–18:00 น. (สายถึง 19:00 น. +฿150)</span>
                         </li>
                       </ul>
                     </div>
                   </ScrollReveal>
 
                   <div className="relative lg:col-span-7">
-                    <ol className="relative">
-                      {TIMELINE_STEPS.map((item, idx, arr) => {
-                        const Icon = item.icon
-                        const isLast = idx === arr.length - 1
-                        return (
-                          <ScrollReveal
-                            as="li"
-                            key={item.step}
-                            delay={idx * 45}
-                            className={`group relative pl-10 sm:pl-12 ${isLast ? 'pb-0' : 'pb-7 sm:pb-8'}`}
-                          >
-                            {!isLast && (
-                              <span
-                                aria-hidden="true"
-                                className={`pointer-events-none absolute top-[24px] -bottom-[24px] left-[11px] w-[2px] bg-gradient-to-b ${item.connectorClass}`}
-                              />
-                            )}
-
-                            <span
-                              aria-hidden="true"
-                              className="absolute top-1.5 left-0 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-cream"
-                            >
-                              <span
-                                className={`h-3 w-3 rounded-full ring-4 transition-transform duration-300 group-hover:scale-125 ${item.dotClass}`}
-                              />
-                            </span>
-
-                            <div
-                              className={isLast ? '' : 'border-b border-ink/10 pb-7 sm:pb-8'}
-                            >
-                              <span
-                                className={`font-display-chunky inline-flex items-center gap-1.5 text-xs font-bold tracking-wider ${item.labelClass}`}
-                              >
-                                <Icon className="h-3.5 w-3.5" />
-                                ขั้นตอนที่ {item.step}
-                              </span>
-                              <h3 className="mt-1 text-base font-bold text-ink sm:text-lg">
-                                {item.title}
-                              </h3>
-                              <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted">
-                                {item.desc}
-                              </p>
-                            </div>
-                          </ScrollReveal>
-                        )
-                      })}
-                    </ol>
+                    <BookingTimeline steps={TIMELINE_STEPS} />
                   </div>
                 </div>
               </section>
@@ -1405,53 +1307,73 @@ export default function App() {
               <section
                 id="faq"
                 aria-labelledby="faq-heading"
-                className="scroll-mt-24 mx-auto max-w-4xl px-4 py-10 pb-20 sm:scroll-mt-28"
+                className="scroll-mt-24 mx-auto max-w-3xl px-4 py-12 pb-24 sm:scroll-mt-28"
               >
-                <ScrollReveal className="text-center">
-                  <h2 id="faq-heading" className="text-2xl font-bold text-ink sm:text-3xl">
-                    คำถามที่พบบ่อย
-                  </h2>
-                  <div className="mt-5 flex justify-center">
-                    <div
-                      role="tablist"
-                      aria-label="หมวดหมู่คำถามที่พบบ่อย"
-                      className="no-scrollbar inline-flex max-w-full items-center gap-6 overflow-x-auto border-b border-ink/10 px-1"
+                {/* Framewisp-inspired Questions Header: left-aligned pill + bold title, right grooming cat + ? keycap */}
+                <div className="flex items-end justify-between gap-4">
+                  <div className="min-w-0 pb-1">
+                    <h2
+                      id="faq-heading"
+                      className="text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl"
                     >
-                      {FAQ_CATEGORIES.map((cat) => {
-                        const active = faqCategory === cat.id
-                        return (
-                          <button
-                            key={cat.id}
-                            type="button"
-                            role="tab"
-                            aria-selected={active}
-                            onClick={() => setFaqCategory(cat.id)}
-                            className={`-mb-px border-b-2 pb-2.5 text-xs font-semibold whitespace-nowrap transition sm:text-sm focus-visible:outline-2 focus-visible:outline-aqua ${active
+                      คำถามที่พบบ่อย
+                    </h2>
+                  </div>
+
+                  <div className="flex shrink-0 items-end">
+                    <GroomingCatMascot className="-mb-2 h-24 w-28 sm:h-28 sm:w-32" />
+                  </div>
+                </div>
+
+                {/* Category tabs aligned neatly under the Questions header */}
+                <div className="mt-4">
+                  <div
+                    role="tablist"
+                    aria-label="หมวดหมู่คำถามที่พบบ่อย"
+                    className="no-scrollbar inline-flex max-w-full items-center gap-5 overflow-x-auto border-b border-ink/10 px-0.5"
+                  >
+                    {FAQ_CATEGORIES.map((cat) => {
+                      const active = faqCategory === cat.id
+                      return (
+                        <button
+                          key={cat.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={active}
+                          onClick={() => setFaqCategory(cat.id)}
+                          className={`-mb-px border-b-2 pb-2 text-xs font-semibold whitespace-nowrap transition sm:text-sm focus-visible:outline-2 focus-visible:outline-aqua ${
+                            active
                               ? 'border-ink text-ink'
                               : 'border-transparent text-muted hover:text-ink'
-                              }`}
-                          >
-                            {cat.label}
-                          </button>
-                        )
-                      })}
-                    </div>
+                          }`}
+                        >
+                          {cat.label}
+                        </button>
+                      )
+                    })}
                   </div>
-                </ScrollReveal>
+                </div>
 
-                <div className="mt-8 divide-y divide-ink/10 border-y border-ink/10">
-                  {filteredFaqItems.map((item, idx) => (
-                    <ScrollReveal key={item.q} delay={idx * 35}>
-                      <details className="faq-details group py-5">
-                        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-ink transition hover:text-aqua-deep sm:text-base">
-                          <span>{item.q}</span>
-                          <ChevronDown className="h-4 w-4 shrink-0 text-muted transition-transform duration-300 group-open:rotate-180 group-open:text-aqua-deep" />
-                        </summary>
-                        <p className="mt-3 max-w-2xl pr-6 text-sm leading-relaxed text-muted">
-                          {item.a}
-                        </p>
-                      </details>
-                    </ScrollReveal>
+                {/* Stacked Rounded FAQ Cards with 45-deg rotating + square badge */}
+                <div className="mt-5 space-y-2.5 sm:space-y-3">
+                  {filteredFaqItems.map((item) => (
+                    <details
+                      key={item.q}
+                      className="faq-details group rounded-2xl border border-sand/90 bg-white/90 shadow-2xs transition-[border-color,background-color,box-shadow] duration-200 hover:border-aqua/50 open:border-aqua/60 open:bg-white open:shadow-sm"
+                    >
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-ink transition-colors hover:text-aqua-deep sm:px-6 sm:py-[18px] sm:text-[15.5px]">
+                        <span>{item.q}</span>
+                        <span
+                          aria-hidden="true"
+                          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-sand bg-cream text-aqua-deep transition-[transform,background-color,border-color,color] duration-300 ease-out group-open:rotate-45 group-open:border-aqua group-open:bg-aqua group-open:text-white"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                        </span>
+                      </summary>
+                      <p className="px-5 pb-5 pr-12 text-sm leading-relaxed text-muted sm:px-6 sm:pb-5">
+                        {item.a}
+                      </p>
+                    </details>
                   ))}
                 </div>
               </section>
@@ -1521,8 +1443,8 @@ export default function App() {
 
       {/* Complete Brand Footer */}
       <footer className="border-t border-sand bg-white">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-10 sm:gap-8 sm:py-12 lg:grid-cols-4">
+          <div className="col-span-2 lg:col-span-1">
             <div className="flex items-center gap-2">
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-coral text-white">
                 <PawPrint className="h-4 w-4" />
@@ -1531,22 +1453,22 @@ export default function App() {
                 Paw<span className="text-aqua">Stay</span>
               </span>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-muted">
-              โรงแรมรับฝากเลี้ยงสุนัขและแมว แยกโซนห้องแอร์ ดูแลโดยพี่เลี้ยงประจำและรายงานอาการผ่าน LINE ทุกวัน
+            <p className="mt-2.5 text-xs leading-relaxed text-muted">
+              โรงแรมสุนัขและแมวแยกอาคาร ย่านเอกมัย ส่งรูป LINE วันละ 3 รอบ
             </p>
           </div>
 
           <div>
             <p className="text-sm font-bold text-ink">เมนูลัด</p>
-            <ul className="mt-3 space-y-2 text-xs text-muted">
+            <ul className="mt-2.5 space-y-2 text-xs text-muted">
               <li>
                 <button type="button" onClick={() => navigateToSection('rooms')} className="hover:text-ink">
-                  ห้องพักและอัตราค่าบริการ
+                  ห้องพักและราคา
                 </button>
               </li>
               <li>
                 <Link to="/my-pets" className="hover:text-ink">
-                  โปรไฟล์สัตว์เลี้ยงของฉัน
+                  สัตว์เลี้ยงของฉัน
                 </Link>
               </li>
               <li>
@@ -1555,42 +1477,28 @@ export default function App() {
                   onClick={() => navigateToSection('how-it-works')}
                   className="hover:text-ink"
                 >
-                  ขั้นตอนการจองและการเตรียมตัว
+                  ขั้นตอนการจอง
                 </button>
               </li>
               <li>
                 <Link to="/admin" className="inline-flex items-center gap-1 font-medium text-aqua-deep hover:underline">
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  เข้าสู่ระบบผู้ดูแลร้าน (Admin)
+                  ผู้ดูแลร้าน (Admin)
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <p className="text-sm font-bold text-ink">เวลาทำการ &amp; ที่ตั้ง</p>
-            <ul className="mt-3 space-y-2 text-xs leading-relaxed text-muted">
-              <li className="flex items-start gap-2">
-                <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-aqua-deep" />
-                <span>เปิดให้บริการทุกวัน 09:00–19:00 น. (รับ–ส่งน้อง 10:00–18:00 น.)</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-coral" />
-                <span>เขตวัฒนา กรุงเทพมหานคร (มีที่จอดรถหน้าร้านสำหรับรับ–ส่งสัตว์เลี้ยง)</span>
-              </li>
-            </ul>
-          </div>
-
-          <div>
             <p className="text-sm font-bold text-ink">ติดต่อสอบถาม</p>
-            <ul className="mt-3 space-y-2 text-xs text-muted">
+            <ul className="mt-2.5 space-y-2 text-xs text-muted">
               <li>
                 <a
-                  href="tel:020000000"
+                  href="tel:021184920"
                   className="inline-flex items-center gap-2 transition hover:text-ink"
                 >
                   <Phone className="h-3.5 w-3.5 shrink-0 text-aqua-deep" />
-                  <span>โทรศัพท์: 02-000-0000</span>
+                  <span className="tabular-nums">02-118-4920</span>
                 </a>
               </li>
               <li>
@@ -1601,15 +1509,29 @@ export default function App() {
                   className="inline-flex items-center gap-2 transition hover:text-ink"
                 >
                   <MessageCircle className="h-3.5 w-3.5 shrink-0 text-line" />
-                  <span>LINE ของร้าน: @pawstay</span>
+                  <span>LINE @pawstay</span>
                 </a>
+              </li>
+            </ul>
+          </div>
+
+          <div className="col-span-2 lg:col-span-1">
+            <p className="text-sm font-bold text-ink">เวลาทำการ &amp; ที่ตั้ง</p>
+            <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-muted">
+              <li className="flex items-start gap-2">
+                <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-aqua-deep" />
+                <span>เปิดทุกวัน 09:00–19:00 น. (รับ–ส่ง 10:00–18:00 น.)</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-coral" />
+                <span>ซอยเอกมัย 12 เขตวัฒนา กรุงเทพฯ (ที่จอดรถ 4 คัน)</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="border-t border-slate-100 px-4 pt-5 pb-24 text-center text-xs text-muted sm:pb-6">
-          © {new Date().getFullYear()} PawStay Pet Hotel • บริการรับฝากเลี้ยงสุนัขและแมว
+          © {new Date().getFullYear()} PawStay Pet Hotel
         </div>
       </footer>
 
