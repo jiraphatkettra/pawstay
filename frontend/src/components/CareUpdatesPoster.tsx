@@ -3,7 +3,6 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  MessageCircle,
   Moon,
   PawPrint,
   Sun,
@@ -11,6 +10,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import ScrollReveal from './ScrollReveal'
+import LineIcon from './LineIcon'
 
 interface DailyLineUpdate {
   id: 'morning' | 'afternoon' | 'evening'
@@ -158,7 +158,7 @@ export default function CareUpdatesPoster({ checkIn: _checkIn }: CareUpdatesPost
           {/* Left column: Heading + Interactive 3-Round Schedule Switcher */}
           <div className="min-w-0 lg:col-span-5">
             <p className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#b96b1b]">
-              <MessageCircle className="h-4 w-4" />
+              <LineIcon variant="app" className="h-4 w-4 shrink-0" />
               ส่งเข้าแชท LINE @pawstay วันละ 3 รอบ
             </p>
             <h2 className="mt-2 text-2xl leading-snug font-bold text-ink sm:text-3xl lg:text-[32px]">
@@ -455,7 +455,7 @@ export default function CareUpdatesPoster({ checkIn: _checkIn }: CareUpdatesPost
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-semibold text-[#059640] transition hover:underline"
                 >
-                  <MessageCircle className="h-3.5 w-3.5" />
+                  <LineIcon variant="app" className="h-4 w-4 shrink-0" />
                   แอด LINE @pawstay
                 </a>
               </div>

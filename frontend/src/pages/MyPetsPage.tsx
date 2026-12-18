@@ -18,6 +18,7 @@ import { usePetShop } from '../context/PetShopContext'
 import { uploadImageToR2 } from '../lib/api'
 import PetLoadingScreen from '../components/PetLoadingScreen'
 import PetImage from '../components/PetImage'
+import ThaiDateInput from '../components/ThaiDateInput'
 import type { PetProfile, Species } from '../types/petshop'
 import { formatThaiDate } from '../utils/dates'
 
@@ -273,12 +274,13 @@ export default function MyPetsPage() {
 
               <label htmlFor="pet-vaccine" className="block text-sm font-medium">
                 วันหมดอายุวัคซีนล่าสุด *
-                <input
+                <ThaiDateInput
                   id="pet-vaccine"
-                  type="date"
                   value={form.vaccineExpireDate}
-                  onChange={(e) => setForm((p) => ({ ...p, vaccineExpireDate: e.target.value }))}
-                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-aqua"
+                  placeholder="เลือกวันหมดอายุวัคซีน"
+                  iconClassName="text-aqua-deep"
+                  onChange={(nextVal) => setForm((p) => ({ ...p, vaccineExpireDate: nextVal }))}
+                  className="mt-1.5"
                 />
               </label>
 

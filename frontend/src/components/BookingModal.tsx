@@ -21,6 +21,7 @@ import { uploadImageToR2 } from '../lib/api'
 import PetLoadingScreen from './PetLoadingScreen'
 import AnimatedNumber from './AnimatedNumber'
 import BookingStamp from './BookingStamp'
+import ThaiDateInput from './ThaiDateInput'
 import { addDays, calcNights, formatThaiDate, getTodayString } from '../utils/dates'
 
 const THAI_PHONE_REGEX = /^0[0-9]{8,9}$/
@@ -37,6 +38,8 @@ type BookingFormErrors = Partial<Record<BookingFormField, string>>
 
 interface BookingModalProps {
   room: RoomType | null
+  allRooms?: RoomType[]
+  onChangeRoom?: (nextRoom: RoomType) => void
   initialAddons?: string[]
   savedPets?: PetProfile[]
   checkIn: string
@@ -50,6 +53,8 @@ interface BookingModalProps {
 
 export default function BookingModal({
   room,
+  allRooms = [],
+  onChangeRoom,
   initialAddons = [],
   savedPets = [],
   checkIn,
@@ -97,7 +102,7 @@ export default function BookingModal({
     setCreatedBookingCode('')
     setSelectedPetId('')
     setOwnerName(connectedLineUser ? 'คุณพลอย พัชรินทร์' : '')
-    setOwnerPhone('')
+    setOwnerPhone(connectedLineUser ? '089-555-0192' : '')
     setPetName('')
     setBreedWeight('')
     setPetCount(1)
@@ -317,9 +322,9 @@ export default function BookingModal({
               <Calendar className="h-3.5 w-3.5" />
               {submitted ? 'ส่งคำขอจองสำเร็จ' : 'จองห้องพัก • ชำระค่าบริการที่ร้าน'}
             </span>
-            <h3 id="booking-modal-title" className="mt-1.5 text-lg font-bold sm:text-2xl">
+            <h2 id="booking-modal-title" className="mt-1.5 text-lg font-bold sm:text-2xl">
               {submitted ? 'ทางร้านได้รับคำขอจองของคุณแล้ว' : room.name}
-            </h3>
+            </h2>
             <p className="mt-0.5 text-xs text-muted sm:text-sm">
               {formatThaiDate(checkIn)} – {formatThaiDate(checkOut)} ({safeNights} คืน) •{' '}
               ฿{room.pricePerNight.toLocaleString()} / ห้อง / คืน
@@ -345,6 +350,29 @@ export default function BookingModal({
           >
             {/* Scrollable Body */}
             <div ref={formBodyRef} className="flex-1 space-y-4 overflow-y-auto px-5 py-4 sm:px-7 sm:py-5">
+              {/* Room Switcher inside Modal */}
+              {allRooms.length > 1 && onChangeRoom && (
+                <label htmlFor="modal-room-select" className="block text-xs font-semibold text-muted">
+                  เลือกห้องพัก
+                  <select
+                    id="modal-room-select"
+                    value={room.id}
+                    onChange={(e) => {
+                      const next = allRooms.find((r) => r.id === e.target.value)
+                      if (next) onChangeRoom(next)
+                    }}
+                    className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-ink shadow-[inset_0_1px_2px_rgba(15,23,42,0.03)] outline-none transition hover:border-slate-400 focus:border-aqua focus:ring-2 focus:ring-aqua/25"
+                  >
+                    {allRooms.map((r) => (
+                      <option key={r.id} value={r.id} disabled={r.availableCount <= 0}>
+                        {r.name} — ฿{r.pricePerNight.toLocaleString()}/คืน
+                        {r.availableCount <= 0 ? ' (เต็มแล้ว)' : ''}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+
               {/* Saved Pet Quick Picker */}
               {matchingSavedPets.length > 0 && (
                 <div className="rounded-2xl border border-aqua/30 bg-sky/50 p-3">
@@ -373,34 +401,28 @@ export default function BookingModal({
 
               <div className="grid grid-cols-2 gap-2.5 rounded-2xl border border-sand bg-cream p-3 sm:gap-3 sm:p-3.5">
                 <label htmlFor="modal-checkin" className="block min-w-0 text-xs font-semibold text-muted">
-                  <span className="flex items-center justify-between gap-1">
-                    <span>เช็กอิน *</span>
-                    <span className="hidden font-normal text-aqua-deep sm:inline">{formatThaiDate(checkIn)}</span>
-                  </span>
-                  <input
+                  <span>เช็กอิน *</span>
+                  <ThaiDateInput
                     id="modal-checkin"
                     name="modalCheckIn"
-                    type="date"
                     min={todayStr}
                     value={checkIn}
-                    onChange={(e) => handleModalCheckIn(e.target.value)}
-                    className="mt-1 w-full min-w-0 rounded-xl border border-slate-200 bg-white px-2.5 py-2.5 text-sm font-medium text-ink outline-none focus:border-aqua sm:px-3 sm:py-2"
+                    iconClassName="text-aqua-deep"
+                    onChange={handleModalCheckIn}
+                    className="mt-1"
                   />
                 </label>
 
                 <label htmlFor="modal-checkout" className="block min-w-0 text-xs font-semibold text-muted">
-                  <span className="flex items-center justify-between gap-1">
-                    <span>เช็กเอาท์ *</span>
-                    <span className="hidden font-normal text-coral sm:inline">{formatThaiDate(checkOut)}</span>
-                  </span>
-                  <input
+                  <span>เช็กเอาท์ *</span>
+                  <ThaiDateInput
                     id="modal-checkout"
                     name="modalCheckOut"
-                    type="date"
                     min={addDays(checkIn, 1)}
                     value={checkOut}
-                    onChange={(e) => handleModalCheckOut(e.target.value)}
-                    className="mt-1 w-full min-w-0 rounded-xl border border-slate-200 bg-white px-2.5 py-2.5 text-sm font-medium text-ink outline-none focus:border-aqua sm:px-3 sm:py-2"
+                    iconClassName="text-coral"
+                    onChange={handleModalCheckOut}
+                    className="mt-1"
                   />
                 </label>
 
@@ -431,10 +453,10 @@ export default function BookingModal({
                     }}
                     placeholder="เช่น คุณพลอย พัชรินทร์"
                     aria-invalid={Boolean(errors.ownerName)}
-                    className={`mt-1.5 w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm outline-none focus:ring-2 ${
+                    className={`mt-1.5 w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm shadow-[inset_0_1px_2px_rgba(15,23,42,0.03)] outline-none transition focus:ring-2 ${
                       errors.ownerName
                         ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
-                        : 'border-slate-200 focus:border-aqua focus:ring-aqua/20'
+                        : 'border-slate-300 hover:border-slate-400 focus:border-aqua focus:ring-aqua/25'
                     }`}
                   />
                   {errors.ownerName && (
@@ -456,10 +478,10 @@ export default function BookingModal({
                     }}
                     placeholder="เช่น 081-234-5678"
                     aria-invalid={Boolean(errors.ownerPhone)}
-                    className={`mt-1.5 w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm outline-none focus:ring-2 ${
+                    className={`mt-1.5 w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm shadow-[inset_0_1px_2px_rgba(15,23,42,0.03)] outline-none transition focus:ring-2 ${
                       errors.ownerPhone
                         ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
-                        : 'border-slate-200 focus:border-aqua focus:ring-aqua/20'
+                        : 'border-slate-300 hover:border-slate-400 focus:border-aqua focus:ring-aqua/25'
                     }`}
                   />
                   {errors.ownerPhone && (
@@ -482,10 +504,10 @@ export default function BookingModal({
                     }}
                     placeholder="เช่น น้องไข่ต้ม"
                     aria-invalid={Boolean(errors.petName)}
-                    className={`mt-1.5 w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm outline-none focus:ring-2 ${
+                    className={`mt-1.5 w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm shadow-[inset_0_1px_2px_rgba(15,23,42,0.03)] outline-none transition focus:ring-2 ${
                       errors.petName
                         ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
-                        : 'border-slate-200 focus:border-aqua focus:ring-aqua/20'
+                        : 'border-slate-300 hover:border-slate-400 focus:border-aqua focus:ring-aqua/25'
                     }`}
                   />
                   {errors.petName && (
@@ -508,10 +530,10 @@ export default function BookingModal({
                       room.species === 'cat' ? 'เช่น บริติช / 4.5 กก.' : 'เช่น คอร์กี้ / 11 กก.'
                     }
                     aria-invalid={Boolean(errors.breedWeight)}
-                    className={`mt-1.5 w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm outline-none focus:ring-2 ${
+                    className={`mt-1.5 w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm shadow-[inset_0_1px_2px_rgba(15,23,42,0.03)] outline-none transition focus:ring-2 ${
                       errors.breedWeight
                         ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
-                        : 'border-slate-200 focus:border-aqua focus:ring-aqua/20'
+                        : 'border-slate-300 hover:border-slate-400 focus:border-aqua focus:ring-aqua/25'
                     }`}
                   />
                   {errors.breedWeight && (
@@ -534,7 +556,7 @@ export default function BookingModal({
                       name="petCount"
                       value={petCount}
                       onChange={(e) => setPetCount(Number(e.target.value))}
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/20"
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm shadow-[inset_0_1px_2px_rgba(15,23,42,0.03)] outline-none transition hover:border-slate-400 focus:border-aqua focus:ring-2 focus:ring-aqua/25"
                     >
                       {Array.from({ length: room.maxPets }, (_, i) => i + 1).map((n) => (
                         <option key={n} value={n}>
@@ -548,30 +570,20 @@ export default function BookingModal({
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <label htmlFor="modal-vaccine-date" className="block text-sm font-medium">
-                  <span className="flex items-center justify-between gap-2">
-                    <span>วันหมดอายุวัคซีนล่าสุด *</span>
-                    {vaccineDate && (
-                      <span className="text-xs font-normal text-aqua-deep">
-                        {formatThaiDate(vaccineDate)}
-                      </span>
-                    )}
-                  </span>
-                  <input
+                  <span>วันหมดอายุวัคซีนล่าสุด *</span>
+                  <ThaiDateInput
                     id="modal-vaccine-date"
                     name="vaccineDate"
-                    type="date"
                     min={todayStr}
                     value={vaccineDate}
-                    onChange={(e) => {
-                      setVaccineDate(e.target.value)
+                    placeholder="เลือกวันหมดอายุวัคซีน"
+                    ariaInvalid={Boolean(errors.vaccineDate)}
+                    iconClassName="text-aqua-deep"
+                    onChange={(nextVal) => {
+                      setVaccineDate(nextVal)
                       clearFieldError('vaccineDate')
                     }}
-                    aria-invalid={Boolean(errors.vaccineDate)}
-                    className={`mt-1.5 w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm outline-none focus:ring-2 ${
-                      errors.vaccineDate
-                        ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
-                        : 'border-slate-200 focus:border-aqua focus:ring-aqua/20'
-                    }`}
+                    className="mt-1.5"
                   />
                   {errors.vaccineDate ? (
                     <span className="mt-1 flex items-start gap-1 text-xs text-red-600">
@@ -594,7 +606,7 @@ export default function BookingModal({
                     value={foodNote}
                     onChange={(e) => setFoodNote(e.target.value)}
                     placeholder="เช่น เม็ด 1 ถ้วย เช้า-เย็น (ห้ามไก่)"
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/20"
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm shadow-[inset_0_1px_2px_rgba(15,23,42,0.03)] outline-none transition hover:border-slate-400 focus:border-aqua focus:ring-2 focus:ring-aqua/25"
                   />
                 </label>
               </div>
@@ -608,7 +620,7 @@ export default function BookingModal({
                   value={medNote}
                   onChange={(e) => setMedNote(e.target.value)}
                   placeholder="เช่น ยาบำรุงขนหลังอาหารเย็น หรือขี้อายเวลาเจอคนแปลกหน้า"
-                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-aqua focus:ring-2 focus:ring-aqua/20"
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm shadow-[inset_0_1px_2px_rgba(15,23,42,0.03)] outline-none transition hover:border-slate-400 focus:border-aqua focus:ring-2 focus:ring-aqua/25"
                 />
               </label>
 

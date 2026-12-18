@@ -11,7 +11,6 @@ import {
   Dog,
   Expand,
   Maximize2,
-  Moon,
   ShieldCheck,
   Sparkles,
   Users,
@@ -21,6 +20,7 @@ import {
 import ScrollReveal from './ScrollReveal'
 import AnimatedNumber from './AnimatedNumber'
 import DayNightToggle from './DayNightToggle'
+import ThaiDateInput from './ThaiDateInput'
 import {
   ADDON_SERVICES,
   calcAddonCost,
@@ -43,7 +43,7 @@ interface RoomHotspot {
   y: number
   title: string
   angleImage: string
-  angleNightImage?: string
+  angleNightImage: string
   angleAlt: string
 }
 
@@ -53,15 +53,16 @@ const ROOM_HOTSPOTS: Record<string, readonly RoomHotspot[]> = {
       id: 'glass-door',
       x: 28,
       y: 26,
-      title: 'ประตูกระจกนิรภัย & มือจับทองเหลือง',
+      title: 'ประตูกระจก',
       angleImage: '/images/rooms/angles/cat-condo-door.jpg',
+      angleNightImage: '/images/rooms/angles/cat-condo-door-night.jpg',
       angleAlt: 'มุมใกล้ประตูกระจกนิรภัยไร้ขอบ บานพับ และมือจับทองเหลืองของห้องคอนโดแมว',
     },
     {
       id: 'oak-steps',
       x: 34,
       y: 50,
-      title: 'ชั้นปีนป่ายไม้โอ๊คแท้ 3 ระดับ',
+      title: 'ชั้นปีนป่ายไม้โอ๊ค',
       angleImage: '/images/rooms/angles/cat-condo-steps.jpg',
       angleNightImage: '/images/rooms/angles/cat-condo-steps-night.jpg',
       angleAlt: 'มุมใกล้บันไดไม้โอ๊คแท้และบ้านกล่องซ่อนตัว 2 ช่องภายในคอนโดแมว',
@@ -70,17 +71,66 @@ const ROOM_HOTSPOTS: Record<string, readonly RoomHotspot[]> = {
       id: 'cat-bed',
       x: 45,
       y: 59,
-      title: 'เบาะนอนซักอบฆ่าเชื้อทุกวัน',
+      title: 'เบาะนอน',
       angleImage: '/images/rooms/angles/cat-condo-bed.jpg',
+      angleNightImage: '/images/rooms/angles/cat-condo-bed-night.jpg',
       angleAlt: 'มุมใกล้เบาะนอนผ้าลินินนุ่มบนชั้นไม้โอ๊คพร้อมน้องแมวนอนพักสบาย',
+    },
+    {
+      id: 'condo-interior',
+      x: 56,
+      y: 38,
+      title: 'เสาฝนเล็บ',
+      angleImage: '/images/rooms/angles/cat-condo-interior.jpg',
+      angleNightImage: '/images/rooms/angles/cat-condo-interior-night.jpg',
+      angleAlt: 'มุมมองภายในห้องคอนโดแมวพร้อมเสาฝนเล็บเชือกป่านสูงจรดเพดานและกล่องซ่อนตัว',
     },
     {
       id: 'window-light',
       x: 68,
       y: 44,
-      title: 'วิวสวนรับแสงธรรมชาติ',
+      title: 'หน้าต่างชมสวน',
       angleImage: '/images/rooms/angles/cat-condo-window.jpg',
+      angleNightImage: '/images/rooms/angles/cat-condo-window-night.jpg',
       angleAlt: 'มุมมองจากภายในห้องคอนโดแมวมองออกไปเห็นวิวสวนต้นไม้เขียวรับแสงธรรมชาติ',
+    },
+  ],
+  'dog-cozy-suite': [
+    {
+      id: 'suite-door',
+      x: 20,
+      y: 56,
+      title: 'ประตูกระจกโปร่ง',
+      angleImage: '/images/rooms/angles/dog-suite-door.jpg',
+      angleNightImage: '/images/rooms/angles/dog-suite-door-night.jpg',
+      angleAlt: 'มุมใกล้ประตูกระจกโปร่งพร้อมกลอนล็อกสเตนเลสและโถงทางเดินห้องแอร์สุนัข',
+    },
+    {
+      id: 'suite-bowls',
+      x: 43,
+      y: 74,
+      title: 'ชามอาหาร & สายจูง',
+      angleImage: '/images/rooms/angles/dog-suite-bowls.jpg',
+      angleNightImage: '/images/rooms/angles/dog-suite-bowls-night.jpg',
+      angleAlt: 'มุมใกล้ชามอาหารและชามน้ำเซรามิกบนถาดรองพื้นพร้อมราวไม้แขวนสายจูง',
+    },
+    {
+      id: 'suite-bed',
+      x: 70,
+      y: 72,
+      title: 'เบาะนอน',
+      angleImage: '/images/rooms/angles/dog-suite-bed.jpg',
+      angleNightImage: '/images/rooms/angles/dog-suite-bed-night.jpg',
+      angleAlt: 'มุมใกล้เบาะนอนหนานุ่มพร้อมผ้าห่มพับเรียบร้อยและตะกร้าของเล่นเชือกถัก',
+    },
+    {
+      id: 'suite-window',
+      x: 84,
+      y: 34,
+      title: 'หน้าต่างรับแสง',
+      angleImage: '/images/rooms/angles/dog-suite-window.jpg',
+      angleNightImage: '/images/rooms/angles/dog-suite-window-night.jpg',
+      angleAlt: 'มุมมองตรงหน้าต่างบานเลื่อนกรอบขาวและชั้นไม้ต้นไม้พร้อมวิวสวนด้านนอก',
     },
   ],
   'dog-family-villa': [
@@ -88,19 +138,57 @@ const ROOM_HOTSPOTS: Record<string, readonly RoomHotspot[]> = {
       id: 'garden-door',
       x: 18,
       y: 43,
-      title: 'ทางเชื่อมลานสนามหญ้าส่วนตัว',
+      title: 'ทางเชื่อมสนามหญ้า',
       angleImage: '/images/rooms/angles/dog-villa-garden.jpg',
+      angleNightImage: '/images/rooms/angles/dog-villa-garden-night.jpg',
       angleAlt: 'มุมมองจากห้องวิลล่าสุนัขมองออกไปเห็นทางเดินเชื่อมสนามหญ้าส่วนตัว',
+    },
+    {
+      id: 'villa-beds',
+      x: 56,
+      y: 70,
+      title: 'เบาะนอนคู่',
+      angleImage: '/images/rooms/angles/dog-villa-beds.jpg',
+      angleNightImage: '/images/rooms/angles/dog-villa-beds-night.jpg',
+      angleAlt: 'มุมใกล้เบาะนอนคู่ขนาดใหญ่สีเขียวเซจและสีครีมบนพรมป่านถักพร้อมของเล่น',
+    },
+    {
+      id: 'villa-ramp',
+      x: 69,
+      y: 59,
+      title: 'ทางลาดไม้ & โพรงนอน',
+      angleImage: '/images/rooms/angles/dog-villa-ramp.jpg',
+      angleNightImage: '/images/rooms/angles/dog-villa-ramp-night.jpg',
+      angleAlt: 'มุมใกล้ทางลาดไม้กันลื่น โพรงซ่อนตัว ม้านั่งไม้โอ๊ค และชามอาหารยกสูง',
     },
   ],
   'cat-vip-lounge': [
     {
       id: 'garden-window',
-      x: 27,
-      y: 38,
-      title: 'หน้าต่างบานใหญ่ชมสวน',
+      x: 25,
+      y: 40,
+      title: 'หน้าต่างชมสวน',
       angleImage: '/images/rooms/angles/cat-lounge-garden.jpg',
+      angleNightImage: '/images/rooms/angles/cat-lounge-garden-night.jpg',
       angleAlt: 'มุมมองริมหน้าต่างห้องสูทแมวมองออกไปเห็นสวนเขียวร่มรื่นและน้องแมวนอนอาบแดด',
+    },
+    {
+      id: 'lounge-fountain',
+      x: 34,
+      y: 84,
+      title: 'น้ำพุแมวเซรามิก',
+      angleImage: '/images/rooms/angles/cat-lounge-fountain.jpg',
+      angleNightImage: '/images/rooms/angles/cat-lounge-fountain-night.jpg',
+      angleAlt: 'มุมใกล้น้ำพุแมวเซรามิกบนโต๊ะหินชนวนสีเข้มพร้อมชามอาหารขนาดเล็ก',
+    },
+    {
+      id: 'lounge-tree',
+      x: 76,
+      y: 44,
+      title: 'คอนโดไม้ธรรมชาติ',
+      angleImage: '/images/rooms/angles/cat-lounge-tree.jpg',
+      angleNightImage: '/images/rooms/angles/cat-lounge-tree-night.jpg',
+      angleAlt: 'มุมกล้องตรงเข้าหาคอนโดกิ่งไม้ธรรมชาติพร้อมน้องแมวลายสลิดและสะพานไม้ติดผนัง',
     },
   ],
 }
@@ -155,12 +243,13 @@ export default function RoomDetailPage({
   const lightboxRef = useRef<HTMLDialogElement | null>(null)
 
   const hotspots = ROOM_HOTSPOTS[room.id] ?? []
-  const visibleHotspots = isNightMode
-    ? hotspots.filter((s) => Boolean(s.angleNightImage))
-    : hotspots
+  const visibleHotspots = hotspots
   const nightImage = ROOM_NIGHT_IMAGES[room.id] ?? null
   const focusedSpotIndex = visibleHotspots.findIndex((s) => s.id === focusedSpotId)
   const focusedSpot = hotspots.find((s) => s.id === focusedSpotId) ?? null
+
+  const getSpotDaySrc = (spot: RoomHotspot) => spot.angleImage
+  const getSpotNightSrc = (spot: RoomHotspot) => spot.angleNightImage
 
   useEffect(() => {
     setSelectedAddons([])
@@ -175,15 +264,21 @@ export default function RoomDetailPage({
 
   // Preload daytime & nighttime alternate-angle photos for instant, stutter-free transitions
   useEffect(() => {
+    if (nightImage) {
+      const preloadNightRoom = new Image()
+      preloadNightRoom.src = nightImage
+    }
     hotspots.forEach((spot) => {
-      const preloadDay = new Image()
-      preloadDay.src = spot.angleImage
+      if (spot.angleImage) {
+        const preloadDay = new Image()
+        preloadDay.src = spot.angleImage
+      }
       if (spot.angleNightImage) {
         const preloadNight = new Image()
         preloadNight.src = spot.angleNightImage
       }
     })
-  }, [hotspots])
+  }, [hotspots, nightImage])
 
   useEffect(() => {
     return () => {
@@ -197,9 +292,7 @@ export default function RoomDetailPage({
     origin: { x: number; y: number } = { x: 50, y: 50 },
   ) => {
     const currentSrc = focusedSpot
-      ? isNightMode && focusedSpot.angleNightImage
-        ? focusedSpot.angleNightImage
-        : focusedSpot.angleImage
+      ? (isNightMode ? getSpotNightSrc(focusedSpot) : null) ?? getSpotDaySrc(focusedSpot)
       : isNightMode && nightImage
         ? nightImage
         : room.image
@@ -231,9 +324,6 @@ export default function RoomDetailPage({
 
   // Click hotspot from overview: smooth optical blur-zoom into the exact hotspot coordinates
   const enterHotspotAngle = (spot: RoomHotspot) => {
-    if (isNightMode && !spot.angleNightImage) {
-      setIsNightMode(false)
-    }
     runSceneTransition(spot, 'zoom-in', { x: spot.x, y: spot.y })
   }
 
@@ -269,9 +359,6 @@ export default function RoomDetailPage({
   })
 
   const handleToggleDayNight = () => {
-    if (!isNightMode && focusedSpot && !focusedSpot.angleNightImage) {
-      exitHotspotAngle()
-    }
     setIsNightMode((prev) => !prev)
   }
 
@@ -342,7 +429,7 @@ export default function RoomDetailPage({
             {focusedSpot ? (
               <div
                 key={`scene-${focusedSpot.id}-${sceneKey}`}
-                className={`relative h-full w-full ${
+                className={`relative h-full w-full overflow-hidden ${
                   enterMode === 'zoom-in'
                     ? 'animate-blur-zoom-in-angle'
                     : enterMode === 'sweep-rtl'
@@ -351,23 +438,21 @@ export default function RoomDetailPage({
                 }`}
               >
                 <img
-                  src={focusedSpot.angleImage}
+                  src={getSpotDaySrc(focusedSpot)}
                   alt={focusedSpot.angleAlt}
                   width={1200}
                   height={900}
                   className="h-full w-full object-cover"
                 />
-                {focusedSpot.angleNightImage && (
-                  <img
-                    src={focusedSpot.angleNightImage}
-                    alt={`${focusedSpot.angleAlt} (โหมดหรี่ไฟนอน 21:00 น.)`}
-                    width={1200}
-                    height={900}
-                    className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-600 ease-out ${
-                      isNightMode ? 'opacity-100' : 'opacity-0'
-                    }`}
-                  />
-                )}
+                <img
+                  src={getSpotNightSrc(focusedSpot)}
+                  alt={`${focusedSpot.angleAlt} (โหมดหรี่ไฟนอน 21:00 น.)`}
+                  width={1200}
+                  height={900}
+                  className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-600 ease-out ${
+                    isNightMode ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
               </div>
             ) : (
               <div
@@ -500,13 +585,6 @@ export default function RoomDetailPage({
                   {room.badge}
                 </span>
               )}
-
-              {isNightMode && !focusedSpot && (
-                <span className="animate-blur-in pointer-events-none inline-flex items-center gap-1.5 rounded-full bg-ink/85 px-3 py-1.5 text-[11px] font-semibold text-amber-200 backdrop-blur-md">
-                  <Moon className="h-3 w-3" />
-                  หรี่ไฟนอน 21:00 น. · แอร์ 24.5°C
-                </span>
-              )}
             </div>
 
             {/* Top-right Floating Black & White Motion Day/Night Toggle */}
@@ -543,6 +621,10 @@ export default function RoomDetailPage({
                       type="button"
                       aria-label={`เดินเข้าไปดูมุม: ${spot.title}`}
                       onClick={() => enterHotspotAngle(spot)}
+                      onFocus={() => setHoveredHotspotId(spot.id)}
+                      onBlur={() =>
+                        setHoveredHotspotId((curr) => (curr === spot.id ? null : curr))
+                      }
                       style={
                         enterMode === 'zoom-out'
                           ? { animationDelay: `${idx * 55}ms` }
@@ -554,12 +636,14 @@ export default function RoomDetailPage({
                     >
                       <span
                         aria-hidden="true"
-                        className="animate-hotspot-ping absolute h-5 w-5 rounded-full bg-white/75"
+                        className={`animate-hotspot-ping absolute h-5 w-5 rounded-full ${
+                          isNightMode ? 'bg-white/50' : 'bg-white/75'
+                        }`}
                       />
                       <span
                         aria-hidden="true"
-                        className={`relative h-3.5 w-3.5 rounded-full border-2 border-white shadow-[0_2px_8px_rgba(15,23,42,0.45)] transition-transform duration-200 ${
-                          isHovered ? 'scale-125 bg-coral' : 'bg-ink/90 hover:scale-110'
+                        className={`relative h-3 w-3 rounded-full border border-white/90 bg-white shadow-[0_2px_8px_rgba(15,23,42,0.28)] ring-1 ring-ink/15 transition-transform duration-200 ${
+                          isHovered ? 'scale-125 ring-ink/35' : 'hover:scale-110'
                         }`}
                       />
                     </button>
@@ -567,9 +651,15 @@ export default function RoomDetailPage({
                     {isHovered && (
                       <div
                         role="tooltip"
-                        className={`animate-blur-in glass-panel-strong pointer-events-none absolute whitespace-nowrap rounded-full px-3 py-1 text-left ${horizAlign} ${vertPos}`}
+                        className={`animate-blur-in pointer-events-none absolute inline-flex w-max max-w-[220px] items-center gap-1 whitespace-nowrap rounded-full border border-ink/10 bg-white/92 px-3 py-1.5 text-left text-ink shadow-[0_8px_20px_-6px_rgba(15,23,42,0.18)] backdrop-blur-md ${horizAlign} ${vertPos}`}
                       >
-                        <p className="text-xs font-bold text-ink">{spot.title}</p>
+                        <span className="truncate whitespace-nowrap text-xs leading-none font-medium text-ink">
+                          {spot.title}
+                        </span>
+                        <ChevronRight
+                          aria-hidden="true"
+                          className="h-3 w-3 shrink-0 text-ink/45"
+                        />
                       </div>
                     )}
                   </div>
@@ -580,10 +670,11 @@ export default function RoomDetailPage({
             {focusedSpot && (
               <div
                 key={`cap-${focusedSpot.id}`}
-                className="animate-blur-in glass-panel-strong pointer-events-none absolute bottom-3 left-3 z-30 inline-flex max-w-[calc(100%-6.75rem)] items-center gap-1.5 rounded-full px-3 py-1.5 sm:bottom-3.5 sm:left-3.5 sm:max-w-[calc(100%-8.5rem)] sm:gap-2 sm:px-3.5"
+                className="animate-blur-in pointer-events-none absolute bottom-3 left-3 z-30 inline-flex max-w-[calc(100%-6.75rem)] items-center rounded-full border border-ink/10 bg-white/90 px-3 py-1.5 shadow-[0_8px_20px_-6px_rgba(15,23,42,0.16)] backdrop-blur-md sm:bottom-3.5 sm:left-3.5 sm:max-w-[calc(100%-8.5rem)]"
               >
-                <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-coral" />
-                <span className="truncate text-[11px] font-bold text-ink sm:text-xs">{focusedSpot.title}</span>
+                <span className="truncate text-xs leading-none font-medium text-ink sm:text-[13px]">
+                  {focusedSpot.title}
+                </span>
               </div>
             )}
 
@@ -598,6 +689,60 @@ export default function RoomDetailPage({
               <span className="hidden sm:inline">ดูภาพขยาย</span>
             </button>
           </div>
+
+          {/* Quick Viewpoint Pill Bar: lets visitors jump straight to any zoom angle in Day or Night mode */}
+          {visibleHotspots.length > 0 && (
+            <div className="no-scrollbar mt-3 flex items-center gap-2 overflow-x-auto pb-1">
+              <button
+                type="button"
+                onClick={() => {
+                  if (focusedSpot) exitHotspotAngle()
+                }}
+                className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition ${
+                  !focusedSpot
+                    ? isNightMode
+                      ? 'border-amber-400/60 bg-ink text-amber-200 shadow-xs'
+                      : 'border-aqua bg-sky text-aqua-deep shadow-xs'
+                    : 'border-sand bg-white/90 text-muted hover:border-aqua/50 hover:text-ink'
+                }`}
+              >
+                ภาพรวมห้อง
+              </button>
+              {visibleHotspots.map((spot) => {
+                const active = focusedSpotId === spot.id
+                return (
+                  <button
+                    key={spot.id}
+                    type="button"
+                    onClick={() => {
+                      if (active) {
+                        exitHotspotAngle()
+                      } else if (focusedSpot) {
+                        const currIdx = visibleHotspots.findIndex((s) => s.id === focusedSpot.id)
+                        const nextIdx = visibleHotspots.findIndex((s) => s.id === spot.id)
+                        runSceneTransition(spot, nextIdx > currIdx ? 'sweep-rtl' : 'sweep-ltr')
+                      } else {
+                        enterHotspotAngle(spot)
+                      }
+                    }}
+                    className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition ${
+                      active
+                        ? 'border-coral bg-coral text-white shadow-xs'
+                        : 'border-sand bg-white/90 text-muted hover:border-aqua/60 hover:text-ink'
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        active ? 'bg-white' : isNightMode ? 'bg-amber-400' : 'bg-aqua'
+                      }`}
+                    />
+                    {spot.title}
+                  </button>
+                )
+              })}
+            </div>
+          )}
 
           <div className="mt-6">
             <p className="text-xs font-bold tracking-wide text-aqua-deep sm:text-sm">
@@ -621,25 +766,39 @@ export default function RoomDetailPage({
             </div>
 
             <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-2xl border border-sand bg-white p-3.5 shadow-2xs">
+              <div className="flex flex-col justify-between rounded-2xl border border-sand bg-white p-3.5 shadow-2xs">
                 <Maximize2 className="h-4 w-4 text-aqua-deep" />
-                <p className="mt-2 text-[11px] font-medium text-muted">ขนาดพื้นที่ห้อง</p>
-                <p className="mt-0.5 text-sm font-bold text-ink">{room.size}</p>
+                <div className="mt-2">
+                  <p className="text-[11px] font-medium text-muted">ขนาดพื้นที่ห้อง</p>
+                  <p className="mt-0.5 text-[13px] leading-snug font-bold text-ink">{room.size}</p>
+                </div>
               </div>
-              <div className="rounded-2xl border border-sand bg-white p-3.5 shadow-2xs">
+              <div className="flex flex-col justify-between rounded-2xl border border-sand bg-white p-3.5 shadow-2xs">
                 <Users className="h-4 w-4 text-coral" />
-                <p className="mt-2 text-[11px] font-medium text-muted">รองรับสูงสุด</p>
-                <p className="mt-0.5 text-sm font-bold text-ink">{room.maxPets} ตัว / ห้อง</p>
+                <div className="mt-2">
+                  <p className="text-[11px] font-medium text-muted">รองรับสูงสุด</p>
+                  <p className="mt-0.5 text-[13px] leading-snug font-bold text-ink">
+                    {room.maxPets} ตัว / ห้อง
+                  </p>
+                </div>
               </div>
-              <div className="rounded-2xl border border-sand bg-white p-3.5 shadow-2xs">
+              <div className="flex flex-col justify-between rounded-2xl border border-sand bg-white p-3.5 shadow-2xs">
                 <Wind className="h-4 w-4 text-aqua-deep" />
-                <p className="mt-2 text-[11px] font-medium text-muted">ระบบปรับอากาศ</p>
-                <p className="mt-0.5 text-sm font-bold text-ink">{room.cooling}</p>
+                <div className="mt-2">
+                  <p className="text-[11px] font-medium text-muted">ระบบปรับอากาศ</p>
+                  <p className="mt-0.5 text-[13px] leading-snug font-bold text-ink">
+                    {room.cooling}
+                  </p>
+                </div>
               </div>
-              <div className="rounded-2xl border border-sand bg-white p-3.5 shadow-2xs">
+              <div className="flex flex-col justify-between rounded-2xl border border-sand bg-white p-3.5 shadow-2xs">
                 <Sparkles className="h-4 w-4 text-amber-warm" />
-                <p className="mt-2 text-[11px] font-medium text-muted">เหมาะสำหรับ</p>
-                <p className="mt-0.5 text-xs leading-snug font-bold text-ink">{room.weightLimit}</p>
+                <div className="mt-2">
+                  <p className="text-[11px] font-medium text-muted">เหมาะสำหรับ</p>
+                  <p className="mt-0.5 text-[13px] leading-snug font-bold text-ink">
+                    {room.weightLimit}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -666,38 +825,30 @@ export default function RoomDetailPage({
 
             <div className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3">
               <label htmlFor="detail-checkin" className="block min-w-0">
-                <span className="mb-1 flex items-center justify-between gap-1 text-xs font-semibold text-muted">
-                  <span className="inline-flex items-center gap-1">
-                    <CalendarDays className="h-3.5 w-3.5 text-aqua" />
-                    เช็กอิน
-                  </span>
-                  <span className="hidden font-normal text-aqua-deep sm:inline">{formatThaiDate(checkIn)}</span>
+                <span className="mb-1 inline-flex items-center gap-1 text-xs font-semibold text-muted">
+                  <CalendarDays className="h-3.5 w-3.5 text-aqua" />
+                  เช็กอิน
                 </span>
-                <input
+                <ThaiDateInput
                   id="detail-checkin"
-                  type="date"
                   min={todayStr}
                   value={checkIn}
-                  onChange={(e) => onDatesChange(e.target.value, checkOut)}
-                  className="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-2.5 py-2.5 text-sm font-medium outline-none focus:border-aqua sm:px-3 sm:py-2"
+                  iconClassName="text-aqua-deep"
+                  onChange={(nextIn) => onDatesChange(nextIn, checkOut)}
                 />
               </label>
 
               <label htmlFor="detail-checkout" className="block min-w-0">
-                <span className="mb-1 flex items-center justify-between gap-1 text-xs font-semibold text-muted">
-                  <span className="inline-flex items-center gap-1">
-                    <CalendarDays className="h-3.5 w-3.5 text-coral" />
-                    เช็กเอาท์
-                  </span>
-                  <span className="hidden font-normal text-coral sm:inline">{formatThaiDate(checkOut)}</span>
+                <span className="mb-1 inline-flex items-center gap-1 text-xs font-semibold text-muted">
+                  <CalendarDays className="h-3.5 w-3.5 text-coral" />
+                  เช็กเอาท์
                 </span>
-                <input
+                <ThaiDateInput
                   id="detail-checkout"
-                  type="date"
                   min={addDays(checkIn, 1)}
                   value={checkOut}
-                  onChange={(e) => onDatesChange(checkIn, e.target.value)}
-                  className="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-2.5 py-2.5 text-sm font-medium outline-none focus:border-aqua sm:px-3 sm:py-2"
+                  iconClassName="text-coral"
+                  onChange={(nextOut) => onDatesChange(checkIn, nextOut)}
                 />
               </label>
             </div>
@@ -858,7 +1009,7 @@ export default function RoomDetailPage({
           </button>
         </div>
 
-        <div className="no-scrollbar mt-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 sm:mt-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:pb-0">
+        <div className="no-scrollbar mt-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 sm:mt-5 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:pb-0 lg:grid-cols-3">
           {otherRooms.map((item) => (
             <article
               key={item.id}
@@ -935,16 +1086,14 @@ export default function RoomDetailPage({
           <img
             src={
               focusedSpot
-                ? isNightMode && focusedSpot.angleNightImage
-                  ? focusedSpot.angleNightImage
-                  : focusedSpot.angleImage
+                ? (isNightMode ? getSpotNightSrc(focusedSpot) : null) ?? getSpotDaySrc(focusedSpot)
                 : isNightMode && nightImage
                   ? nightImage
                   : room.image
             }
             alt={
               focusedSpot
-                ? isNightMode && focusedSpot.angleNightImage
+                ? isNightMode
                   ? `${focusedSpot.angleAlt} (โหมดกลางคืน 21:00 น.)`
                   : focusedSpot.angleAlt
                 : isNightMode
@@ -965,8 +1114,12 @@ export default function RoomDetailPage({
           </button>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-5 py-3.5 text-xs sm:text-sm">
             <div>
-              <p className="font-bold text-white">{room.name}</p>
-              <p className="text-xs text-slate-300">{room.imageAlt}</p>
+              <p className="font-bold text-white">
+                {focusedSpot ? `${room.name} — ${focusedSpot.title}` : room.name}
+              </p>
+              <p className="text-xs text-slate-300">
+                {focusedSpot ? focusedSpot.angleAlt : room.imageAlt}
+              </p>
             </div>
             <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white">
               ขนาด {room.size} • {room.cooling}

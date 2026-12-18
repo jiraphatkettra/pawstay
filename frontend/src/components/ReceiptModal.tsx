@@ -85,7 +85,7 @@ export default function ReceiptModal({ booking, onRecordPayment, onClose }: Rece
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-dashed border-sand pb-4">
             <div>
               <p className="font-display-chunky text-lg font-bold text-ink">PawStay Pet Hotel</p>
-              <p className="text-xs text-muted">ซอยเอกมัย 12 เขตวัฒนา กรุงเทพฯ • โทร. 02-118-4920</p>
+              <p className="text-xs text-muted">สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยแม่โจ้</p>
               <p className="text-xs text-muted">LINE ของร้าน: @pawstay</p>
             </div>
             <div className="text-left sm:text-right">
@@ -97,15 +97,15 @@ export default function ReceiptModal({ booking, onRecordPayment, onClose }: Rece
                 วันที่ออก:{' '}
                 {payment
                   ? new Date(payment.paidAt).toLocaleDateString('th-TH', {
-                      year: 'numeric',
-                      month: 'short',
-                      day: 'numeric',
-                    })
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                  })
                   : new Date().toLocaleDateString('th-TH', {
-                      year: 'numeric',
-                      month: 'short',
-                      day: 'numeric',
-                    })}
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                  })}
               </p>
             </div>
           </div>
@@ -234,11 +234,10 @@ export default function ReceiptModal({ booking, onRecordPayment, onClose }: Rece
                     key={opt.id}
                     type="button"
                     onClick={() => setMethod(opt.id)}
-                    className={`rounded-xl border py-2 text-xs font-semibold transition ${
-                      method === opt.id
+                    className={`rounded-xl border py-2 text-xs font-semibold transition ${method === opt.id
                         ? 'border-aqua bg-sky text-aqua-deep'
                         : 'border-slate-200 bg-white text-muted hover:text-ink'
-                    }`}
+                      }`}
                   >
                     {opt.label}
                   </button>

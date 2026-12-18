@@ -25,9 +25,9 @@ import {
 import { addDays, calcNights, formatThaiDate, getTodayString } from '../utils/dates'
 
 const STORAGE_KEYS = {
-  rooms: 'pawstay_rooms_v2',
+  rooms: 'pawstay_rooms_v4',
   pets: 'pawstay_pets_v1',
-  bookings: 'pawstay_bookings_v2',
+  bookings: 'pawstay_bookings_v3',
   careLogs: 'pawstay_care_logs_v1',
   lineConnected: 'pawstay_line_connected_v1',
   role: 'pawstay_active_role_v1',

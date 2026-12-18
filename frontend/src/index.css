@@ -140,7 +140,7 @@ li {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(0, -4px, 0) scale(1.01);
+    transform: translate3d(0, 0, 0) scale(1.015);
   }
 }
 

@@ -23,6 +23,7 @@ import {
 } from 'lucide-react'
 import ReceiptModal from '../components/ReceiptModal'
 import PetLoadingScreen from '../components/PetLoadingScreen'
+import ThaiDateInput from '../components/ThaiDateInput'
 import { usePetShop } from '../context/PetShopContext'
 import { uploadImageToR2 } from '../lib/api'
 import type { BookingRecord, BookingStatus, Species } from '../types/petshop'
@@ -1037,20 +1038,20 @@ export default function AdminPortalPage() {
             <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-end sm:gap-3">
               <label className="block min-w-0 text-xs font-semibold text-muted">
                 ตั้งแต่วันเช็กอิน
-                <input
-                  type="date"
+                <ThaiDateInput
                   value={reportFrom}
-                  onChange={(e) => setReportFrom(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-2.5 py-2 text-sm text-ink sm:w-auto sm:px-3"
+                  iconClassName="text-aqua-deep"
+                  onChange={setReportFrom}
+                  className="mt-1 sm:min-w-[165px]"
                 />
               </label>
               <label className="block min-w-0 text-xs font-semibold text-muted">
                 ถึงวันที่
-                <input
-                  type="date"
+                <ThaiDateInput
                   value={reportTo}
-                  onChange={(e) => setReportTo(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-2.5 py-2 text-sm text-ink sm:w-auto sm:px-3"
+                  iconClassName="text-coral"
+                  onChange={setReportTo}
+                  className="mt-1 sm:min-w-[165px]"
                 />
               </label>
               <label className="col-span-2 block min-w-0 text-xs font-semibold text-muted sm:col-span-1">

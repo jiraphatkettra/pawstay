@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
-import type { LucideIcon } from 'lucide-react'
+import { useEffect, useRef, useState, type ComponentType } from 'react'
 
 export interface BookingTimelineStep {
   step: string
-  icon: LucideIcon
+  icon: ComponentType<{ className?: string }>
   activeNodeClass: string
   activeCardClass: string
   iconWrapClass: string

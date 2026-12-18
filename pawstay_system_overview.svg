@@ -1,0 +1,468 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;display=swap');
+      text {
+        font-family: 'IBM Plex Sans Thai', 'Prompt', 'Leelawadee UI', 'Tahoma', sans-serif;
+      }
+    </style>
+
+    <!-- Soft modern SaaS card shadow -->
+    <filter id="cardShadow" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.055"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.03"/>
+    </filter>
+
+    <filter id="pillShadow" x="-10%" y="-20%" width="120%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+
+    <!-- Clean arrowheads -->
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1.5 1.5 L 8.5 5 L 1.5 8.5" fill="none" stroke="#0EA5B7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowCoral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1.5 1.5 L 8.5 5 L 1.5 8.5" fill="none" stroke="#F26B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1.5 1.5 L 8.5 5 L 1.5 8.5" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <!-- Subtle background gradient -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="55%" stop-color="#FAFBFD"/>
+      <stop offset="100%" stop-color="#FFF9F5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+
+  <!-- Subtle dot grid texture (very light, modern Figma feel) -->
+  <g fill="#CBD5E1" opacity="0.28">
+    <circle cx="48" cy="48" r="1.2"/><circle cx="1552" cy="48" r="1.2"/>
+    <circle cx="48" cy="852" r="1.2"/><circle cx="1552" cy="852" r="1.2"/>
+  </g>
+
+  <!-- ==================== HEADER ==================== -->
+  <g transform="translate(64, 52)">
+    <!-- Small PawStay accent bar -->
+    <rect x="0" y="6" width="6" height="46" rx="3" fill="#0EA5B7"/>
+    <text x="20" y="34" font-size="32" font-weight="700" fill="#0F172A" letter-spacing="-0.3">ภาพรวมระบบรับฝากเลี้ยงสัตว์เลี้ยง PawStay</text>
+    <text x="20" y="59" font-size="15" font-weight="500" fill="#64748B">PawStay Pet Boarding Management System Overview</text>
+  </g>
+
+  <!-- Legend Pill (Top Right) -->
+  <g transform="translate(1056, 56)" filter="url(#pillShadow)">
+    <rect x="0" y="0" width="480" height="50" rx="25" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <!-- Customer legend -->
+    <circle cx="28" cy="25" r="7" fill="#0EA5B7"/>
+    <text x="45" y="30" font-size="15" font-weight="600" fill="#1E293B">เจ้าของสัตว์เลี้ยง (Customer)</text>
+    <!-- Divider -->
+    <line x1="268" y1="14" x2="268" y2="36" stroke="#E2E8F0" stroke-width="1.2"/>
+    <!-- Admin legend -->
+    <circle cx="294" cy="25" r="7" fill="#F26B3A"/>
+    <text x="311" y="30" font-size="15" font-weight="600" fill="#1E293B">ผู้ดูแลร้าน (Admin)</text>
+  </g>
+
+  <!-- ==================== LEFT COLUMN: ACTORS (Frameless Vector Icons) ==================== -->
+
+  <!-- Actor 1: Customer (Centered around y=340) -->
+  <g transform="translate(64, 248)">
+    <!-- Frameless modern flat-vector Customer + Paw icon -->
+    <g transform="translate(62, 8)">
+      <!-- Person silhouette (soft teal flat vector) -->
+      <circle cx="44" cy="28" r="18" fill="#0EA5B7"/>
+      <path d="M12 82 C12 60, 26 50, 44 50 C62 50, 76 60, 76 82 C76 86, 73 88, 69 88 L19 88 C15 88, 12 86, 12 82 Z" fill="#67E8F9"/>
+      <!-- Soft collar highlight -->
+      <path d="M32 51 L44 63 L56 51" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Floating Paw accent (no border) -->
+      <g transform="translate(62, 50)">
+        <circle cx="16" cy="22" r="10" fill="#0E7490"/>
+        <circle cx="6" cy="11" r="4.2" fill="#0EA5B7"/>
+        <circle cx="14" cy="6" r="4.2" fill="#0EA5B7"/>
+        <circle cx="23" cy="8" r="4.2" fill="#0EA5B7"/>
+        <circle cx="29" cy="15" r="4" fill="#0EA5B7"/>
+      </g>
+    </g>
+    <text x="108" y="132" text-anchor="middle" font-size="21" font-weight="700" fill="#0F172A">เจ้าของสัตว์เลี้ยง</text>
+    <!-- Soft role pill -->
+    <rect x="52" y="144" width="112" height="28" rx="14" fill="#E0F7FA"/>
+    <text x="108" y="163" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0E7490">Customer</text>
+  </g>
+
+  <!-- Actor 2: Admin (Centered around y=620) -->
+  <g transform="translate(64, 530)">
+    <!-- Frameless modern flat-vector Admin + Shield/Gear icon -->
+    <g transform="translate(62, 8)">
+      <!-- Person silhouette (warm coral flat vector) -->
+      <circle cx="44" cy="28" r="18" fill="#F26B3A"/>
+      <path d="M12 82 C12 60, 26 50, 44 50 C62 50, 76 60, 76 82 C76 86, 73 88, 69 88 L19 88 C15 88, 12 86, 12 82 Z" fill="#FDBA74"/>
+      <!-- Tie / lapel detail -->
+      <path d="M44 52 L39 68 L44 76 L49 68 Z" fill="#C2410C"/>
+      <!-- Floating Shield checkmark accent (no border) -->
+      <g transform="translate(62, 48)">
+        <path d="M16 2 L30 7.5 V18.5 C30 27.5 23.5 34.5 16 37 C8.5 34.5 2 27.5 2 18.5 V7.5 Z" fill="#EA580C"/>
+        <path d="M10.5 19.5 L14.5 23.5 L22.5 14.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <text x="108" y="132" text-anchor="middle" font-size="21" font-weight="700" fill="#0F172A">ผู้ดูแลร้าน</text>
+    <!-- Soft role pill -->
+    <rect x="64" y="144" width="88" height="28" rx="14" fill="#FFEDD5"/>
+    <text x="108" y="163" text-anchor="middle" font-size="13.5" font-weight="600" fill="#C2410C">Admin</text>
+  </g>
+
+  <!-- ==================== CONNECTOR LINES (Left -> Middle) ==================== -->
+  <!--
+    Middle cards x=418..768
+    Row centers:
+      Row 1: y = 218
+      Row 2: y = 390
+      Row 3: y = 562
+      Row 4: y = 734
+    Actor anchor points:
+      Customer right edge: x = 282, y = 338
+      Admin right edge:    x = 282, y = 620
+  -->
+
+  <!-- Teal Lines (Customer -> Row 1, Row 2 upper, Row 3 upper) -->
+  <g fill="none" stroke="#0EA5B7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Customer origin dot -->
+    <circle cx="282" cy="338" r="4.5" fill="#0EA5B7" stroke="none"/>
+    <!-- To Row 1 (y=218) -->
+    <path d="M 282 338 L 320 338 Q 334 338 334 324 L 334 232 Q 334 218 348 218 L 410 218" marker-end="url(#arrowTeal)"/>
+    <!-- To Row 2 upper (y=378) -->
+    <path d="M 282 338 L 320 338 Q 334 338 334 352 L 334 364 Q 334 378 348 378 L 410 378" marker-end="url(#arrowTeal)"/>
+    <!-- To Row 3 upper (y=550) -->
+    <path d="M 334 364 L 334 536 Q 334 550 348 550 L 410 550" marker-end="url(#arrowTeal)"/>
+  </g>
+
+  <!-- White Halo bridge where Coral vertical line crosses Teal horizontal line at (358, 550) -->
+  <line x1="358" y1="538" x2="358" y2="562" stroke="#F8FAFC" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Coral Lines (Admin -> Row 2 lower, Row 3 lower, Row 4) -->
+  <g fill="none" stroke="#F26B3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Admin origin dot -->
+    <circle cx="282" cy="620" r="4.5" fill="#F26B3A" stroke="none"/>
+    <!-- To Row 2 lower (y=402) -->
+    <path d="M 282 620 L 344 620 Q 358 620 358 606 L 358 416 Q 358 402 372 402 L 410 402" marker-end="url(#arrowCoral)"/>
+    <!-- To Row 3 lower (y=574) -->
+    <path d="M 358 590 L 358 588 Q 358 574 372 574 L 410 574" marker-end="url(#arrowCoral)"/>
+    <!-- To Row 4 (y=734) -->
+    <path d="M 282 620 L 344 620 Q 358 620 358 634 L 358 720 Q 358 734 372 734 L 410 734" marker-end="url(#arrowCoral)"/>
+  </g>
+
+  <!-- ==================== MIDDLE COLUMN: 4 MAIN MODULES (Frameless Icons) ==================== -->
+
+  <!-- Row 1 Module: สมาชิกและสัตว์เลี้ยง -->
+  <g transform="translate(418, 152)" filter="url(#cardShadow)">
+    <rect width="340" height="132" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <!-- Frameless flat-duotone icon: User + Paw -->
+    <g transform="translate(30, 38)">
+      <circle cx="22" cy="16" r="11" fill="#0EA5B7"/>
+      <path d="M4 48 C4 35, 12 30, 22 30 C32 30, 40 35, 40 48 C40 50, 38 52, 36 52 L8 52 C6 52, 4 50, 4 48 Z" fill="#A5F3FC"/>
+      <circle cx="44" cy="40" r="7.5" fill="#0E7490"/>
+      <circle cx="37" cy="31" r="3" fill="#22D3EE"/>
+      <circle cx="43.5" cy="27.5" r="3" fill="#22D3EE"/>
+      <circle cx="50.5" cy="29.5" r="3" fill="#22D3EE"/>
+      <circle cx="54" cy="35.5" r="2.8" fill="#22D3EE"/>
+    </g>
+    <text x="108" y="64" font-size="21" font-weight="700" fill="#0F172A">สมาชิกและสัตว์เลี้ยง</text>
+    <text x="108" y="90" font-size="13.5" font-weight="500" fill="#64748B">Member &amp; Pet Profile</text>
+  </g>
+
+  <!-- Row 2 Module: ห้องพักและการจอง -->
+  <g transform="translate(418, 324)" filter="url(#cardShadow)">
+    <rect width="340" height="132" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <!-- Frameless flat-duotone icon: Calendar + Pet House -->
+    <g transform="translate(30, 38)">
+      <rect x="4" y="10" width="42" height="40" rx="8" fill="#FED7AA"/>
+      <path d="M4 18 C4 13.5 7.5 10 12 10 H38 C42.5 10 46 13.5 46 18 V22 H4 Z" fill="#F26B3A"/>
+      <rect x="13" y="4" width="5" height="11" rx="2.5" fill="#C2410C"/>
+      <rect x="32" y="4" width="5" height="11" rx="2.5" fill="#C2410C"/>
+      <!-- Mini house overlapping bottom-right -->
+      <path d="M27 36 L41 25 L55 36 V52 H27 Z" fill="#0EA5B7"/>
+      <rect x="37" y="41" width="8" height="11" rx="3" fill="#FFFFFF"/>
+    </g>
+    <text x="108" y="64" font-size="21" font-weight="700" fill="#0F172A">ห้องพักและการจอง</text>
+    <text x="108" y="90" font-size="13.5" font-weight="500" fill="#64748B">Rooms &amp; Booking Flow</text>
+  </g>
+
+  <!-- Row 3 Module: การดูแลและแจ้งเตือน -->
+  <g transform="translate(418, 496)" filter="url(#cardShadow)">
+    <rect width="340" height="132" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <!-- Frameless flat-duotone icon: Camera + LINE Chat -->
+    <g transform="translate(30, 38)">
+      <rect x="4" y="14" width="42" height="32" rx="8" fill="#BAE6FD"/>
+      <path d="M16 14 L20 7 H30 L34 14 Z" fill="#0284C7"/>
+      <circle cx="25" cy="30" r="9.5" fill="#0EA5B7"/>
+      <circle cx="25" cy="30" r="4.5" fill="#FFFFFF"/>
+      <!-- Green chat bubble -->
+      <rect x="32" y="30" width="24" height="19" rx="7" fill="#06C755"/>
+      <path d="M36 47 L33 54 L42 49 Z" fill="#06C755"/>
+      <circle cx="40" cy="39.5" r="1.8" fill="#FFFFFF"/>
+      <circle cx="44.5" cy="39.5" r="1.8" fill="#FFFFFF"/>
+      <circle cx="49" cy="39.5" r="1.8" fill="#FFFFFF"/>
+    </g>
+    <text x="108" y="64" font-size="21" font-weight="700" fill="#0F172A">การดูแลและแจ้งเตือน</text>
+    <text x="108" y="90" font-size="13.5" font-weight="500" fill="#64748B">Daily Care &amp; LINE Alerts</text>
+  </g>
+
+  <!-- Row 4 Module: จัดการร้านและรายงาน -->
+  <g transform="translate(418, 668)" filter="url(#cardShadow)">
+    <rect width="340" height="132" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <!-- Frameless flat-duotone icon: Dashboard Bars & Trend -->
+    <g transform="translate(30, 38)">
+      <rect x="4" y="8" width="48" height="42" rx="8" fill="#FFEDD5"/>
+      <rect x="12" y="32" width="7" height="12" rx="2.5" fill="#FB923C"/>
+      <rect x="24" y="24" width="7" height="20" rx="2.5" fill="#F26B3A"/>
+      <rect x="36" y="16" width="7" height="28" rx="2.5" fill="#EA580C"/>
+      <!-- Rising trend dot -->
+      <circle cx="39.5" cy="11" r="4" fill="#0EA5B7"/>
+    </g>
+    <text x="108" y="64" font-size="21" font-weight="700" fill="#0F172A">จัดการร้านและรายงาน</text>
+    <text x="108" y="90" font-size="13.5" font-weight="500" fill="#64748B">Operations &amp; Analytics</text>
+  </g>
+
+  <!-- ==================== ARROWS (Middle -> Right) ==================== -->
+  <g fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round">
+    <line x1="766" y1="218" x2="824" y2="218" marker-end="url(#arrowSlate)"/>
+    <line x1="766" y1="390" x2="824" y2="390" marker-end="url(#arrowSlate)"/>
+    <line x1="766" y1="562" x2="824" y2="562" marker-end="url(#arrowSlate)"/>
+    <line x1="766" y1="734" x2="824" y2="734" marker-end="url(#arrowSlate)"/>
+  </g>
+
+  <!-- ==================== RIGHT COLUMN: 4 FEATURE GROUPS (3 Frameless Vector Icons Each) ==================== -->
+
+  <!-- ROW 1 CONTAINER -->
+  <g transform="translate(836, 152)" filter="url(#cardShadow)">
+    <rect width="700" height="132" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- Item 1.1: เข้าสู่ระบบ / LINE -->
+    <g transform="translate(116, 24)">
+      <!-- Frameless LINE Bubble + User Vector -->
+      <g transform="translate(-26, 0)">
+        <rect x="2" y="4" width="44" height="36" rx="12" fill="#06C755"/>
+        <path d="M12 38 L8 48 L22 40 Z" fill="#06C755"/>
+        <text x="24" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">LINE</text>
+        <!-- Key/Check badge -->
+        <circle cx="44" cy="38" r="10" fill="#0EA5B7"/>
+        <path d="M40 38 L43 41 L48.5 35" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="0" y="79" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1E293B">เข้าสู่ระบบ / LINE</text>
+    </g>
+
+    <!-- Subtle vertical divider -->
+    <line x1="233" y1="28" x2="233" y2="104" stroke="#F1F5F9" stroke-width="1.5"/>
+
+    <!-- Item 1.2: ข้อมูลสัตว์เลี้ยงและวัคซีน -->
+    <g transform="translate(350, 24)">
+      <!-- Frameless Pet ID Card + Shield Vector -->
+      <g transform="translate(-28, 0)">
+        <rect x="2" y="6" width="48" height="36" rx="7" fill="#E0F2FE"/>
+        <!-- Paw on left of card -->
+        <circle cx="16" cy="28" r="5.5" fill="#0EA5B7"/>
+        <circle cx="11" cy="20" r="2.3" fill="#0EA5B7"/>
+        <circle cx="16" cy="18" r="2.3" fill="#0EA5B7"/>
+        <circle cx="21" cy="20" r="2.3" fill="#0EA5B7"/>
+        <!-- Info lines -->
+        <rect x="28" y="16" width="16" height="4" rx="2" fill="#7DD3FC"/>
+        <rect x="28" y="24" width="12" height="4" rx="2" fill="#7DD3FC"/>
+        <!-- Vaccine shield -->
+        <path d="M46 24 L56 28 V36 C56 42 51.5 46.5 46 48 C40.5 46.5 36 42 36 36 V28 Z" fill="#0284C7"/>
+        <rect x="44.5" y="31" width="3" height="10" rx="1.2" fill="#FFFFFF"/>
+        <rect x="41" y="34.5" width="10" height="3" rx="1.2" fill="#FFFFFF"/>
+      </g>
+      <text x="0" y="79" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1E293B">ข้อมูลสัตว์เลี้ยงและวัคซีน</text>
+    </g>
+
+    <line x1="467" y1="28" x2="467" y2="104" stroke="#F1F5F9" stroke-width="1.5"/>
+
+    <!-- Item 1.3: ติดตามสถานะและประวัติ -->
+    <g transform="translate(584, 24)">
+      <!-- Frameless Checklist + Clock Vector -->
+      <g transform="translate(-26, 0)">
+        <rect x="4" y="4" width="36" height="44" rx="7" fill="#CCFBF1"/>
+        <rect x="13" y="1" width="18" height="7" rx="3.5" fill="#0EA5B7"/>
+        <circle cx="14" cy="18" r="2.5" fill="#0E7490"/>
+        <rect x="20" y="16.5" width="14" height="3" rx="1.5" fill="#0EA5B7"/>
+        <circle cx="14" cy="28" r="2.5" fill="#0E7490"/>
+        <rect x="20" y="26.5" width="14" height="3" rx="1.5" fill="#0EA5B7"/>
+        <circle cx="14" cy="38" r="2.5" fill="#0E7490"/>
+        <rect x="20" y="36.5" width="10" height="3" rx="1.5" fill="#5EEAD4"/>
+        <!-- Clock accent -->
+        <circle cx="42" cy="38" r="11" fill="#0E7490"/>
+        <path d="M42 32.5 V38 L46 40.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="0" y="79" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1E293B">ติดตามสถานะและประวัติ</text>
+    </g>
+  </g>
+
+  <!-- ROW 2 CONTAINER -->
+  <g transform="translate(836, 324)" filter="url(#cardShadow)">
+    <rect width="700" height="132" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- Item 2.1: ตรวจห้องว่างสุนัข–แมว -->
+    <g transform="translate(116, 24)">
+      <!-- Frameless Pet House + Search Vector -->
+      <g transform="translate(-26, 0)">
+        <path d="M6 22 L25 6 L44 22 V46 H6 Z" fill="#BAE6FD"/>
+        <path d="M3 22 L25 4 L47 22" fill="none" stroke="#0EA5B7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="18" y="30" width="14" height="16" rx="5" fill="#FFFFFF"/>
+        <!-- Magnifying glass -->
+        <circle cx="40" cy="36" r="9.5" fill="#F26B3A"/>
+        <circle cx="40" cy="36" r="5" fill="#FFFFFF"/>
+        <line x1="47" y1="43" x2="53" y2="49" stroke="#C2410C" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <text x="0" y="79" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1E293B">ตรวจห้องว่างสุนัข–แมว</text>
+    </g>
+
+    <line x1="233" y1="28" x2="233" y2="104" stroke="#F1F5F9" stroke-width="1.5"/>
+
+    <!-- Item 2.2: จองห้องและบริการเสริม -->
+    <g transform="translate(350, 24)">
+      <!-- Frameless Calendar + Sparkle Add-on Vector -->
+      <g transform="translate(-26, 0)">
+        <rect x="4" y="10" width="40" height="38" rx="8" fill="#FFEDD5"/>
+        <path d="M4 18 C4 13.5 7.5 10 12 10 H36 C40.5 10 44 13.5 44 18 V21 H4 Z" fill="#F26B3A"/>
+        <rect x="13" y="4" width="4.5" height="10" rx="2.2" fill="#C2410C"/>
+        <rect x="30.5" y="4" width="4.5" height="10" rx="2.2" fill="#C2410C"/>
+        <!-- Sparkle / grooming star -->
+        <path d="M44 25 L47 32 L54 35 L47 38 L44 45 L41 38 L34 35 L41 32 Z" fill="#0EA5B7"/>
+        <circle cx="16" cy="31" r="3" fill="#FB923C"/>
+        <circle cx="25" cy="31" r="3" fill="#FB923C"/>
+        <circle cx="16" cy="40" r="3" fill="#FB923C"/>
+      </g>
+      <text x="0" y="79" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1E293B">จองห้องและบริการเสริม</text>
+    </g>
+
+    <line x1="467" y1="28" x2="467" y2="104" stroke="#F1F5F9" stroke-width="1.5"/>
+
+    <!-- Item 2.3: อนุมัติและรับ-ส่งน้อง -->
+    <g transform="translate(584, 24)">
+      <!-- Frameless Approval Check + Key Vector -->
+      <g transform="translate(-26, 0)">
+        <circle cx="22" cy="24" r="18" fill="#DCFCE7"/>
+        <circle cx="22" cy="24" r="12.5" fill="#10B981"/>
+        <path d="M16.5 24 L20.5 28 L28 19.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Key icon -->
+        <circle cx="42" cy="36" r="8" fill="#F59E0B"/>
+        <circle cx="42" cy="36" r="3" fill="#FFFFFF"/>
+        <rect x="48" y="34" width="10" height="4" rx="2" fill="#D97706"/>
+        <rect x="53" y="37" width="3.5" height="5" rx="1.2" fill="#D97706"/>
+      </g>
+      <text x="0" y="79" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1E293B">อนุมัติและรับ-ส่งน้อง</text>
+    </g>
+  </g>
+
+  <!-- ROW 3 CONTAINER -->
+  <g transform="translate(836, 496)" filter="url(#cardShadow)">
+    <rect width="700" height="132" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- Item 3.1: บันทึกการดูแลประจำวัน -->
+    <g transform="translate(116, 24)">
+      <!-- Frameless Care Log Clipboard + Heart/Bowl Vector -->
+      <g transform="translate(-26, 0)">
+        <rect x="4" y="6" width="36" height="42" rx="7" fill="#E0F7FA"/>
+        <rect x="13" y="2" width="18" height="7" rx="3.5" fill="#0EA5B7"/>
+        <rect x="12" y="17" width="20" height="3.5" rx="1.7" fill="#0EA5B7"/>
+        <rect x="12" y="25" width="16" height="3.5" rx="1.7" fill="#67E8F9"/>
+        <rect x="12" y="33" width="12" height="3.5" rx="1.7" fill="#67E8F9"/>
+        <!-- Pet bowl / heart badge -->
+        <path d="M44 30 C44 26 39 24 36.5 27.5 C34 24 29 26 29 30 C29 36 36.5 41 36.5 41 C36.5 41 44 36 44 30 Z" fill="#F26B3A" transform="translate(6, 6)"/>
+      </g>
+      <text x="0" y="79" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1E293B">บันทึกการดูแลประจำวัน</text>
+    </g>
+
+    <line x1="233" y1="28" x2="233" y2="104" stroke="#F1F5F9" stroke-width="1.5"/>
+
+    <!-- Item 3.2: อัปโหลดภาพถ่ายน้อง -->
+    <g transform="translate(350, 24)">
+      <!-- Frameless Photo + Cloud Upload Vector -->
+      <g transform="translate(-26, 0)">
+        <rect x="4" y="10" width="44" height="34" rx="8" fill="#DBEAFE"/>
+        <circle cx="17" cy="21" r="4.5" fill="#F59E0B"/>
+        <path d="M8 40 L20 26 L30 35 L37 28 L44 40 Z" fill="#3B82F6"/>
+        <!-- Upload arrow circle -->
+        <circle cx="44" cy="39" r="10.5" fill="#0EA5B7"/>
+        <path d="M44 44 V34 M39.5 38 L44 33.5 L48.5 38" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="0" y="79" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1E293B">อัปโหลดภาพถ่ายน้อง</text>
+    </g>
+
+    <line x1="467" y1="28" x2="467" y2="104" stroke="#F1F5F9" stroke-width="1.5"/>
+
+    <!-- Item 3.3: แจ้งเตือนผ่าน LINE -->
+    <g transform="translate(584, 24)">
+      <!-- Frameless LINE Notification Bell Vector -->
+      <g transform="translate(-26, 0)">
+        <rect x="2" y="10" width="42" height="34" rx="11" fill="#06C755"/>
+        <path d="M12 42 L8 50 L21 44 Z" fill="#06C755"/>
+        <text x="23" y="32" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">LINE</text>
+        <!-- Bell badge -->
+        <path d="M44 6 C39 6 36 9.5 36 14 V19 L33.5 22 H54.5 L52 19 V14 C52 9.5 49 6 44 6 Z" fill="#F59E0B"/>
+        <circle cx="44" cy="24.5" r="2.8" fill="#D97706"/>
+      </g>
+      <text x="0" y="79" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1E293B">แจ้งเตือนผ่าน LINE</text>
+    </g>
+  </g>
+
+  <!-- ROW 4 CONTAINER -->
+  <g transform="translate(836, 668)" filter="url(#cardShadow)">
+    <rect width="700" height="132" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- Item 4.1: จัดการห้องพักและราคา -->
+    <g transform="translate(116, 24)">
+      <!-- Frameless House + Price Tag Vector -->
+      <g transform="translate(-26, 0)">
+        <path d="M6 22 L24 6 L42 22 V46 H6 Z" fill="#FFEDD5"/>
+        <path d="M3 22 L24 4 L45 22" fill="none" stroke="#F26B3A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="17" y="30" width="14" height="16" rx="5" fill="#FFFFFF"/>
+        <!-- Price Tag -->
+        <g transform="translate(30, 22)">
+          <path d="M4 2 H16 L26 12 L14 24 L4 14 Z" fill="#0EA5B7"/>
+          <circle cx="10.5" cy="8.5" r="2.2" fill="#FFFFFF"/>
+        </g>
+      </g>
+      <text x="0" y="79" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1E293B">จัดการห้องพักและราคา</text>
+    </g>
+
+    <line x1="233" y1="28" x2="233" y2="104" stroke="#F1F5F9" stroke-width="1.5"/>
+
+    <!-- Item 4.2: ชำระเงินและออกใบเสร็จ -->
+    <g transform="translate(350, 24)">
+      <!-- Frameless Receipt + QR Vector -->
+      <g transform="translate(-26, 0)">
+        <path d="M8 4 H40 V48 L35 44 L30 48 L24 44 L18 48 L13 44 L8 48 Z" fill="#E0F2FE"/>
+        <!-- QR blocks inside receipt -->
+        <rect x="14" y="11" width="9" height="9" rx="2" fill="#0284C7"/>
+        <rect x="26" y="11" width="8" height="3.5" rx="1.5" fill="#7DD3FC"/>
+        <rect x="26" y="17" width="8" height="3.5" rx="1.5" fill="#7DD3FC"/>
+        <rect x="14" y="25" width="20" height="3.5" rx="1.5" fill="#0EA5B7"/>
+        <rect x="14" y="32" width="14" height="3.5" rx="1.5" fill="#7DD3FC"/>
+        <!-- Baht coin badge -->
+        <circle cx="43" cy="37" r="10.5" fill="#F26B3A"/>
+        <text x="43" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">฿</text>
+      </g>
+      <text x="0" y="79" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1E293B">ชำระเงินและออกใบเสร็จ</text>
+    </g>
+
+    <line x1="467" y1="28" x2="467" y2="104" stroke="#F1F5F9" stroke-width="1.5"/>
+
+    <!-- Item 4.3: รายงานการจองและรายได้ -->
+    <g transform="translate(584, 24)">
+      <!-- Frameless Report + Bar Chart Vector -->
+      <g transform="translate(-26, 0)">
+        <rect x="6" y="4" width="40" height="44" rx="7" fill="#FEF3C7"/>
+        <rect x="14" y="28" width="6" height="13" rx="2" fill="#F59E0B"/>
+        <rect x="23" y="21" width="6" height="20" rx="2" fill="#F26B3A"/>
+        <rect x="32" y="14" width="6" height="27" rx="2" fill="#EA580C"/>
+        <!-- Trend line -->
+        <path d="M13 21 L24 14 L36 9" fill="none" stroke="#0EA5B7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36" cy="9" r="3" fill="#0EA5B7"/>
+      </g>
+      <text x="0" y="79" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1E293B">รายงานการจองและรายได้</text>
+    </g>
+  </g>
+</svg>
